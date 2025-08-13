@@ -1,0 +1,237 @@
+import { useParams, Link } from "react-router-dom";
+import { getProductById } from "@shared/products";
+import { ArrowLeft, ShoppingCart, Star, Coffee, MapPin, Thermometer } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useEffect, useRef } from "react";
+
+export default function ProductDetail() {
+  const { productId } = useParams<{ productId: string }>();
+  const product = productId ? getProductById(productId) : null;
+  const heroRef = useRef<HTMLDivElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
+  const storyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animate-in");
+        }
+      });
+    }, observerOptions);
+
+    const elements = [heroRef.current, detailsRef.current, storyRef.current].filter(Boolean);
+    elements.forEach((el) => {
+      if (el) {
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  if (!product) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold text-foreground mb-4">Product Not Found</h1>
+          <p className="text-muted-foreground mb-8">The product you're looking for doesn't exist.</p>
+          <Link to="/shop">
+            <Button>
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Shop
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
+        <div className="container mx-auto px-4 py-4">
+          <Link to="/shop" className="inline-flex items-center text-koffee-dark-blue hover:text-koffee-purple transition-colors">
+            <ArrowLeft className="w-5 h-5 mr-2" />
+            Back to Shop
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section 
+        ref={heroRef}
+        className="opacity-0 translate-y-8 transition-all duration-1000 ease-out data-[animate=true]:opacity-100 data-[animate=true]:translate-y-0"
+        style={{ 
+          animation: "none",
+          transition: "opacity 1s ease-out, transform 1s ease-out"
+        }}
+      >
+        <div className="container mx-auto px-4 py-12">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Product Image */}
+            <div className="relative">
+              <div className="aspect-square rounded-3xl overflow-hidden bg-koffee-gray p-8">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-contain transform hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="absolute -top-4 -right-4 bg-koffee-green rounded-full w-16 h-16 flex items-center justify-center shadow-lg">
+                <Coffee className="w-8 h-8 text-koffee-dark-blue" />
+              </div>
+            </div>
+
+            {/* Product Info */}
+            <div className="space-y-6">
+              <div>
+                <h1 className="text-5xl lg:text-6xl font-bold text-koffee-dark-blue mb-4 font-archivo">
+                  {product.name}
+                </h1>
+                <p className="text-xl text-koffee-text-gray leading-relaxed">
+                  {product.fullDescription}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="flex items-center">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                  ))}
+                  <span className="ml-2 text-koffee-text-gray">(4.9/5)</span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="text-4xl font-bold text-koffee-dark-blue">
+                  {product.price}
+                </div>
+                <Button size="lg" className="bg-koffee-purple hover:bg-koffee-purple/90 text-white px-8 py-6 text-lg">
+                  <ShoppingCart className="w-5 h-5 mr-2" />
+                  Add to Cart
+                </Button>
+              </div>
+
+              {/* Quick Info Cards */}
+              <div className="grid grid-cols-3 gap-4 mt-8">
+                <div className="bg-white rounded-xl p-4 text-center border">
+                  <MapPin className="w-6 h-6 text-koffee-purple mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-koffee-dark-blue">{product.origin}</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 text-center border">
+                  <Thermometer className="w-6 h-6 text-koffee-orange mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-koffee-dark-blue">{product.roastLevel} Roast</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 text-center border">
+                  <Coffee className="w-6 h-6 text-koffee-brown mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-koffee-dark-blue">Premium</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Details Section */}
+      <section 
+        ref={detailsRef}
+        className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-300"
+        style={{ 
+          animation: "none",
+          transition: "opacity 1s ease-out 0.3s, transform 1s ease-out 0.3s"
+        }}
+      >
+        <div className="bg-koffee-gray py-16">
+          <div className="container mx-auto px-4">
+            <div className="grid lg:grid-cols-2 gap-12">
+              {/* Tasting Notes */}
+              <div className="bg-white rounded-3xl p-8">
+                <h3 className="text-2xl font-bold text-koffee-dark-blue mb-6">Tasting Notes</h3>
+                <div className="flex flex-wrap gap-3 mb-6">
+                  {product.tastingNotes.map((note, index) => (
+                    <Badge key={index} variant="secondary" className="bg-koffee-green text-koffee-dark-blue">
+                      {note}
+                    </Badge>
+                  ))}
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-semibold text-koffee-dark-blue mb-2">Origin</h4>
+                    <p className="text-koffee-text-gray">{product.origin}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-koffee-dark-blue mb-2">Roast Level</h4>
+                    <p className="text-koffee-text-gray">{product.roastLevel}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Brewing Tips */}
+              <div className="bg-white rounded-3xl p-8">
+                <h3 className="text-2xl font-bold text-koffee-dark-blue mb-6">Brewing Tips</h3>
+                <div className="prose prose-sm text-koffee-text-gray">
+                  <p>{product.brewingTips}</p>
+                </div>
+                <div className="mt-6 p-4 bg-koffee-gray rounded-xl">
+                  <h4 className="font-semibold text-koffee-dark-blue mb-2">Pro Tip</h4>
+                  <p className="text-sm text-koffee-text-gray">
+                    For the best experience, grind your beans just before brewing and use filtered water for optimal flavor extraction.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Story Section */}
+      <section 
+        ref={storyRef}
+        className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-600"
+        style={{ 
+          animation: "none",
+          transition: "opacity 1s ease-out 0.6s, transform 1s ease-out 0.6s"
+        }}
+      >
+        <div className="container mx-auto px-4 py-16">
+          <div className="max-w-4xl mx-auto text-center">
+            <h3 className="text-3xl font-bold text-koffee-dark-blue mb-8">The Story Behind {product.name}</h3>
+            <div className="prose prose-lg mx-auto text-koffee-text-gray leading-relaxed">
+              <p>{product.story}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="bg-koffee-dark-blue py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h3 className="text-3xl font-bold text-white mb-4">Ready to Experience {product.name}?</h3>
+          <p className="text-koffee-gray mb-8 max-w-2xl mx-auto">
+            Join thousands of coffee lovers who have made {product.name} their daily ritual. 
+            Order now and taste the difference quality makes.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-8 py-6 text-lg">
+              <ShoppingCart className="w-5 h-5 mr-2" />
+              Add to Cart - {product.price}
+            </Button>
+            <Link to="/shop">
+              <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-koffee-dark-blue px-8 py-6 text-lg">
+                Explore More Coffees
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
