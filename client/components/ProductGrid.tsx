@@ -58,29 +58,52 @@ export default function ProductGrid() {
       </div>
 
       {/* Products Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
+      <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
         {products.map((product, index) => (
-          <div key={index} className="bg-white rounded-2xl overflow-hidden">
-            <div className="aspect-[4/3] overflow-hidden">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="p-6 flex justify-between items-center">
-              <div>
-                <p className="text-koffee-text-gray text-sm font-normal leading-6">
+          <Link
+            key={product.id}
+            to={`/product/${product.id}`}
+            className="product-card opacity-0 translate-y-8 transition-all duration-700 ease-out group"
+            style={{
+              animation: "none",
+              transition: "opacity 0.7s ease-out, transform 0.7s ease-out"
+            }}
+          >
+            <div className="bg-white rounded-2xl overflow-hidden transform group-hover:scale-[1.02] group-hover:shadow-xl transition-all duration-300">
+              <div className="aspect-[4/3] overflow-hidden">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="text-koffee-dark-blue font-semibold text-lg font-archivo">
+                    {product.name}
+                  </h3>
+                  <div className="bg-koffee-gray rounded-full px-3 py-2 flex items-center">
+                    <span className="text-koffee-dark-blue text-sm font-semibold leading-6">
+                      {product.price}
+                    </span>
+                  </div>
+                </div>
+                <p className="text-koffee-text-gray text-sm font-normal leading-6 mb-3">
                   {product.description}
                 </p>
-              </div>
-              <div className="bg-koffee-gray rounded-full px-3 py-3 flex items-center">
-                <span className="text-koffee-dark-blue text-sm font-semibold leading-6">
-                  {product.price}
-                </span>
+                <div className="flex flex-wrap gap-1">
+                  {product.tastingNotes.slice(0, 2).map((note, noteIndex) => (
+                    <span
+                      key={noteIndex}
+                      className="text-xs bg-koffee-green/20 text-koffee-dark-blue px-2 py-1 rounded-full"
+                    >
+                      {note}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>
