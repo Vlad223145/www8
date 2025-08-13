@@ -134,18 +134,26 @@ export default function ProductDetail() {
               </div>
 
               {/* Quick Info Cards */}
-              <div className="grid grid-cols-3 gap-4 mt-8">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
                 <div className="bg-white rounded-xl p-4 text-center border">
                   <MapPin className="w-6 h-6 text-koffee-purple mx-auto mb-2" />
+                  <p className="text-xs text-koffee-text-gray mb-1">Origin</p>
                   <p className="text-sm font-semibold text-koffee-dark-blue">{product.origin}</p>
                 </div>
                 <div className="bg-white rounded-xl p-4 text-center border">
                   <Thermometer className="w-6 h-6 text-koffee-orange mx-auto mb-2" />
-                  <p className="text-sm font-semibold text-koffee-dark-blue">{product.roastLevel} Roast</p>
+                  <p className="text-xs text-koffee-text-gray mb-1">Roast</p>
+                  <p className="text-sm font-semibold text-koffee-dark-blue">{product.roastLevel}</p>
                 </div>
                 <div className="bg-white rounded-xl p-4 text-center border">
                   <Coffee className="w-6 h-6 text-koffee-brown mx-auto mb-2" />
-                  <p className="text-sm font-semibold text-koffee-dark-blue">Premium</p>
+                  <p className="text-xs text-koffee-text-gray mb-1">Altitude</p>
+                  <p className="text-sm font-semibold text-koffee-dark-blue">{product.altitude}</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 text-center border">
+                  <Star className="w-6 h-6 text-koffee-green mx-auto mb-2" />
+                  <p className="text-xs text-koffee-text-gray mb-1">Process</p>
+                  <p className="text-sm font-semibold text-koffee-dark-blue">{product.processingMethod.split(' ')[0]}</p>
                 </div>
               </div>
             </div>
