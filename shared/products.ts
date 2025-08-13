@@ -73,11 +73,20 @@ export const products: Product[] = [
     price: "$14.99",
     image: "https://api.builder.io/api/v1/image/assets/TEMP/a95cd525d61b733c2f2ee0d7e1d342b1a118407c?width=1633",
     fullDescription: "Meet 'The One' - the coffee blend that started it all and remains our most beloved creation. This perfectly balanced medium roast combines beans from multiple origins to create a harmonious cup that satisfies every coffee lover's desires.",
+    detailedDescription: "The One represents the culmination of our roasting expertise and blending artistry. This masterful blend combines the best characteristics of Brazilian Santos and Guatemalan Antigua beans, creating a symphony of flavors that exemplifies what great coffee should be. The Brazilian component, sourced from the Cerrado region at 1,100-1,300 meters elevation, provides the foundation with its rich body, low acidity, and natural sweetness. These beans, primarily Bourbon and Catuai varietals, are pulped natural processed, which enhances their inherent chocolatey characteristics. The Guatemalan Antigua beans, grown in volcanic soil at 1,500-1,700 meters, add complexity and brightness to the blend. These strictly hard bean (SHB) grade coffees undergo a fully washed process that highlights their spicy undertones and creates a perfectly balanced acidity. Our roasting process involves a careful medium roast that develops the beans to just past first crack, allowing the Maillard reactions to create rich chocolate and caramel notes while preserving the origin characteristics. The result is a coffee that's immediately familiar yet endlessly satisfying - the perfect balance of comfort and sophistication. Each sip reveals layers of milk chocolate that evolve into vanilla sweetness, supported by toasted nut undertones and finished with a hint of warm spice. The body is medium-full with a smooth, creamy texture that coats the palate without being overwhelming.",
     origin: "Brazilian & Guatemalan Blend",
     roastLevel: "Medium",
-    tastingNotes: ["Milk Chocolate", "Vanilla", "Roasted Nuts", "Subtle Spice"],
-    brewingTips: "Versatile brewing options - excellent with drip coffee makers, espresso machines, or cold brew. Use 1:15 ratio for hot brewing, 1:8 for cold brew. Water temperature: 195-205°F.",
-    story: "This is the coffee that defined our roastery. After countless experiments and taste tests, 'The One' emerged as the perfect everyday coffee - approachable yet sophisticated, familiar yet exciting. It's the coffee we'd choose if we could only have one for the rest of our lives."
+    tastingNotes: ["Milk Chocolate", "Vanilla", "Roasted Nuts", "Subtle Spice", "Caramel", "Toffee"],
+    brewingTips: "Versatile brewing options - excellent with drip coffee makers, espresso machines, or cold brew. Use 1:15 ratio for hot brewing, 1:8 for cold brew. Water temperature: 195-205°F. Grind size: Medium for drip, fine for espresso, coarse for cold brew.",
+    story: "This is the coffee that defined our roastery. After countless experiments and taste tests, 'The One' emerged as the perfect everyday coffee - approachable yet sophisticated, familiar yet exciting. It's the coffee we'd choose if we could only have one for the rest of our lives. The creation story began in our founder's kitchen in 2015, where over 200 different blend combinations were tested. The breakthrough came when we discovered that a 60/40 ratio of Brazilian to Guatemalan beans created the perfect harmony we were seeking.",
+    processingMethod: "Blend of Pulped Natural & Washed",
+    altitude: "1,100-1,700m",
+    harvest: "Year-round blend availability",
+    varietals: ["Bourbon", "Catuai", "Caturra"],
+    intensity: 6,
+    acidity: 5,
+    body: 7,
+    sweetness: 8
   },
   {
     id: "artem",
