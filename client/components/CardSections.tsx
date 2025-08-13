@@ -1,0 +1,135 @@
+export default function CardSections() {
+  return (
+    <div className="flex flex-col gap-4">
+      {/* First Row */}
+      <div className="flex gap-4">
+        {/* Munch! Card */}
+        <div className="flex-1 relative h-[500px] rounded-3xl overflow-hidden">
+          <img
+            src="https://api.builder.io/api/v1/image/assets/TEMP/e75b64b40c0f1f84ca37aed8b56c397a00c8e162?width=3994"
+            alt="Munch background"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <h2 className="text-white font-archivo text-[76px] font-bold leading-[72px] tracking-[-3.04px]">
+              Munch!
+            </h2>
+          </div>
+        </div>
+
+        {/* The one® is back Card */}
+        <div className="w-[500px] h-[500px] bg-koffee-green rounded-3xl flex flex-col items-center pt-16 relative">
+          <div className="text-center mb-8 px-8">
+            <h3 className="text-koffee-dark-blue font-inter text-[34px] font-bold leading-[40px] tracking-[-1.02px] mb-2">
+              The one® is back
+            </h3>
+            <p className="text-koffee-dark-blue font-inter text-base font-normal leading-6 opacity-70">
+              Selected from the best coffee-growing
+              <br />
+              regions around the world
+            </p>
+          </div>
+          
+          {/* Coffee Package Image */}
+          <div className="flex-1 flex items-center justify-center">
+            <img
+              src="https://api.builder.io/api/v1/image/assets/TEMP/0702951b8b7eba963dbfd652966eb47c5dbac977?width=1000"
+              alt="Coffee package"
+              className="w-full max-w-[340px] h-auto object-contain"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Second Row */}
+      <div className="flex gap-4 h-[500px]">
+        {/* Coffee Image with Circular Badge */}
+        <div className="flex-1 relative rounded-3xl overflow-hidden">
+          <img
+            src="https://api.builder.io/api/v1/image/assets/TEMP/6651fcdc6bb4ca1430abe7d5e06818bd2ef1ed03?width=2497"
+            alt="Coffee preparation"
+            className="w-full h-full object-cover"
+          />
+          
+          {/* Circular Badge with text around border */}
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[207px] h-[207px] bg-white rounded-full flex items-center justify-center">
+            <div className="relative w-[175px] h-[175px]">
+              {/* Circular text path */}
+              <svg className="absolute inset-0 w-full h-full rotate-[131deg]" viewBox="0 0 175 175">
+                <defs>
+                  <path id="circle" d="M 87.5, 87.5 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" />
+                </defs>
+                <text className="fill-koffee-brown text-[17.5px] font-archivo">
+                  <textPath href="#circle" startOffset="0%">
+                    OPEN • NY BRANCH • OPEN • NY BRANCH •
+                  </textPath>
+                </text>
+              </svg>
+              
+              {/* Heart icon in center */}
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <svg width="33" height="29" viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clipPath="url(#clip0_1_3908)">
+                    <path d="M33.3281 10.238C33.3281 20.238 18.501 28.3323 17.8696 28.6666C17.7031 28.7561 17.5171 28.803 17.3281 28.803C17.1392 28.803 16.9531 28.7561 16.7867 28.6666C16.1553 28.3323 1.32812 20.238 1.32812 10.238C1.33077 7.88975 2.26478 5.63844 3.92525 3.97798C5.58571 2.31752 7.83702 1.38351 10.1853 1.38086C13.1353 1.38086 15.7181 2.64943 17.3281 4.79372C18.9381 2.64943 21.521 1.38086 24.471 1.38086C26.8193 1.38351 29.0706 2.31752 30.731 3.97798C32.3915 5.63844 33.255 7.88975 33.3281 10.238Z" fill="#80604A"/>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_1_3908">
+                      <rect width="33" height="29" fill="white" transform="translate(0.72998 0.5)"/>
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Purple Ticker Section */}
+        <div className="flex-1 bg-koffee-purple rounded-3xl flex items-center justify-center overflow-hidden relative">
+          {/* Animated ticker container - rotated */}
+          <div className="absolute -rotate-[16deg] w-[1500px] h-[200px] flex flex-col gap-3">
+            {/* First ticker row */}
+            <div className="flex items-center gap-4 animate-scroll">
+              <div className="bg-koffee-magenta px-4 py-3 rounded-full flex items-center gap-4 whitespace-nowrap">
+                <span className="text-koffee-purple font-inter text-2xl font-bold tracking-[-0.72px]">NEW MENU</span>
+                <svg width="31" height="31" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12.5185 9.39898L18.7118 15.0008L24.5119 8.99236L22.7572 17.1572L30.861 19.1756L22.9117 21.738L25.2154 29.7648L19.0221 24.163L13.222 30.1714L14.9768 22.0066L6.87297 19.9882L14.8222 17.4258L12.5185 9.39898Z" fill="#7322FF"/>
+                </svg>
+              </div>
+              <div className="bg-koffee-magenta px-4 py-3 rounded-full flex items-center gap-4 whitespace-nowrap">
+                <span className="text-koffee-purple font-inter text-2xl font-bold tracking-[-0.72px]">NEW MENU</span>
+                <svg width="31" height="31" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12.5185 9.39898L18.7118 15.0008L24.5119 8.99236L22.7572 17.1572L30.861 19.1756L22.9117 21.738L25.2154 29.7648L19.0221 24.163L13.222 30.1714L14.9768 22.0066L6.87297 19.9882L14.8222 17.4258L12.5185 9.39898Z" fill="#7322FF"/>
+                </svg>
+              </div>
+              <div className="bg-koffee-magenta px-4 py-3 rounded-full flex items-center gap-4 whitespace-nowrap">
+                <span className="text-koffee-purple font-inter text-2xl font-bold tracking-[-0.72px]">NEW MENU</span>
+                <svg width="31" height="31" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12.5185 9.39898L18.7118 15.0008L24.5119 8.99236L22.7572 17.1572L30.861 19.1756L22.9117 21.738L25.2154 29.7648L19.0221 24.163L13.222 30.1714L14.9768 22.0066L6.87297 19.9882L14.8222 17.4258L12.5185 9.39898Z" fill="#7322FF"/>
+                </svg>
+              </div>
+            </div>
+            
+            {/* Second ticker row with different items */}
+            <div className="flex items-center gap-4 animate-scroll-reverse">
+              <div className="bg-koffee-blue border-2 border-koffee-magenta px-5 py-3 rounded-full">
+                <span className="text-koffee-magenta font-inter text-2xl font-bold tracking-[-0.72px]">Frappe Lane</span>
+              </div>
+              <div className="bg-koffee-blue border-2 border-koffee-magenta px-5 py-3 rounded-full">
+                <span className="text-koffee-magenta font-inter text-2xl font-bold tracking-[-0.72px]">Mori Salad</span>
+              </div>
+              <div className="bg-koffee-blue border-2 border-koffee-magenta px-5 py-3 rounded-full">
+                <span className="text-koffee-magenta font-inter text-2xl font-bold tracking-[-0.72px]">Irish Vibes</span>
+              </div>
+              <div className="bg-koffee-blue border-2 border-koffee-magenta px-5 py-3 rounded-full">
+                <span className="text-koffee-magenta font-inter text-2xl font-bold tracking-[-0.72px]">Lane Soup</span>
+              </div>
+              <div className="bg-koffee-blue border-2 border-koffee-magenta px-5 py-3 rounded-full">
+                <span className="text-koffee-magenta font-inter text-2xl font-bold tracking-[-0.72px]">Choco Wave</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
