@@ -5,11 +5,20 @@ export interface Product {
   price: string;
   image: string;
   fullDescription: string;
+  detailedDescription: string;
   origin: string;
   roastLevel: string;
   tastingNotes: string[];
   brewingTips: string;
   story: string;
+  processingMethod: string;
+  altitude: string;
+  harvest: string;
+  varietals: string[];
+  intensity: number;
+  acidity: number;
+  body: number;
+  sweetness: number;
 }
 
 export const products: Product[] = [
