@@ -1,42 +1,34 @@
+import { Link } from "react-router-dom";
+import { getAllProducts } from "@shared/products";
+import { useEffect, useRef } from "react";
+
 export default function ProductGrid() {
-  const products = [
-    {
-      name: "Kozmo",
-      description: "Ground coffee, medium roast",
-      price: "$19.99",
-      image: "https://api.builder.io/api/v1/image/assets/TEMP/8d781fae94f3b64f2db1bb068c9e292cfc82b38b?width=1633"
-    },
-    {
-      name: "Lunar",
-      description: "Ground coffee, light roast",
-      price: "$24.99",
-      image: "https://api.builder.io/api/v1/image/assets/TEMP/ab568001d8aa81bd3a0d11f72e7d0204c626968f?width=1633"
-    },
-    {
-      name: "The One",
-      description: "Ground coffee, medium roast",
-      price: "$14.99",
-      image: "https://api.builder.io/api/v1/image/assets/TEMP/a95cd525d61b733c2f2ee0d7e1d342b1a118407c?width=1633"
-    },
-    {
-      name: "Artem",
-      description: "Ground coffee, light roast",
-      price: "$19.99",
-      image: "https://api.builder.io/api/v1/image/assets/TEMP/df6040172890a6e85aa4631e81260c6e7af8170a?width=1633"
-    },
-    {
-      name: "Naiss",
-      description: "Ground coffee, medium roast",
-      price: "$19.99",
-      image: "https://api.builder.io/api/v1/image/assets/TEMP/724a97d947df52f9f9e0e6751f93e6609194ef90?width=1633"
-    },
-    {
-      name: "Krishna",
-      description: "Ground coffee, medium roast",
-      price: "$19.99",
-      image: "https://api.builder.io/api/v1/image/assets/TEMP/3cd981d3c93585ba1c34c889496d593e1141c7ce?width=1635"
-    }
-  ];
+  const products = getAllProducts();
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add("animate-in");
+          }, index * 100);
+        }
+      });
+    }, observerOptions);
+
+    const productCards = gridRef.current?.querySelectorAll('.product-card');
+    productCards?.forEach((card) => {
+      observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="bg-koffee-gray rounded-3xl p-4">
