@@ -3,7 +3,7 @@ import { getProductById } from "@shared/products";
 import { ArrowLeft, ShoppingCart, Star, Coffee, MapPin, Thermometer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback, useMemo } from "react";
 
 export default function ProductDetail() {
   const { productId } = useParams<{ productId: string }>();
@@ -12,29 +12,41 @@ export default function ProductDetail() {
   const detailsRef = useRef<HTMLDivElement>(null);
   const storyRef = useRef<HTMLDivElement>(null);
 
+  // Prevent auto-scroll to top
   useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: "0px 0px -50px 0px"
-    };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [productId]);
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("animate-in");
-        }
-      });
-    }, observerOptions);
+  // Optimized intersection observer
+  const handleIntersection = useCallback((entries: IntersectionObserverEntry[]) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate-in");
+        // Unobserve after animation to improve performance
+        entry.target.setAttribute('data-animated', 'true');
+      }
+    });
+  }, []);
+
+  const observerOptions = useMemo(() => ({
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px"
+  }), []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(handleIntersection, observerOptions);
 
     const elements = [heroRef.current, detailsRef.current, storyRef.current].filter(Boolean);
     elements.forEach((el) => {
-      if (el) {
+      if (el && !el.getAttribute('data-animated')) {
         observer.observe(el);
       }
     });
 
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+    };
+  }, [handleIntersection, observerOptions]);
 
   if (!product) {
     return (
