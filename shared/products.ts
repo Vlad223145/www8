@@ -1,0 +1,102 @@
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: string;
+  image: string;
+  fullDescription: string;
+  origin: string;
+  roastLevel: string;
+  tastingNotes: string[];
+  brewingTips: string;
+  story: string;
+}
+
+export const products: Product[] = [
+  {
+    id: "kozmo",
+    name: "Kozmo",
+    description: "Ground coffee, medium roast",
+    price: "$19.99",
+    image: "https://api.builder.io/api/v1/image/assets/TEMP/8d781fae94f3b64f2db1bb068c9e292cfc82b38b?width=1633",
+    fullDescription: "Embark on a cosmic journey with Kozmo, our signature medium roast that delivers an otherworldly coffee experience. Carefully sourced from the misty highlands of Colombia, each bean is roasted to perfection to unlock its celestial potential.",
+    origin: "Colombian Highlands",
+    roastLevel: "Medium",
+    tastingNotes: ["Dark Chocolate", "Caramel", "Orange Zest", "Hazelnut"],
+    brewingTips: "Best brewed with a French press or pour-over method. Use 1:15 coffee-to-water ratio. Water temperature: 195-205°F. Brewing time: 4-6 minutes.",
+    story: "Named after the vast cosmos above, Kozmo represents our quest to reach for the stars in coffee excellence. This blend was discovered during our founder's journey through Colombian coffee farms, where the altitude and climate create beans that are truly out of this world."
+  },
+  {
+    id: "lunar",
+    name: "Lunar",
+    description: "Ground coffee, light roast",
+    price: "$24.99",
+    image: "https://api.builder.io/api/v1/image/assets/TEMP/ab568001d8aa81bd3a0d11f72e7d0204c626968f?width=1633",
+    fullDescription: "Experience the gentle glow of Lunar, our premium light roast that captures the serene essence of moonlit coffee plantations. Sourced from Ethiopian highlands where coffee was first discovered, this blend offers a delicate yet complex flavor profile.",
+    origin: "Ethiopian Highlands",
+    roastLevel: "Light",
+    tastingNotes: ["Bright Citrus", "Floral Notes", "Honey Sweetness", "Green Tea"],
+    brewingTips: "Perfect for pour-over, V60, or Chemex brewing. Use 1:16 coffee-to-water ratio. Water temperature: 185-195°F. Brewing time: 3-4 minutes for optimal extraction.",
+    story: "Lunar was inspired by the ancient Ethiopian legend of Kaldi, the goat herder who discovered coffee. Like the moon's gentle influence on the tides, this coffee provides a smooth, enlightening experience that awakens your senses without overwhelming them."
+  },
+  {
+    id: "the-one",
+    name: "The One",
+    description: "Ground coffee, medium roast",
+    price: "$14.99",
+    image: "https://api.builder.io/api/v1/image/assets/TEMP/a95cd525d61b733c2f2ee0d7e1d342b1a118407c?width=1633",
+    fullDescription: "Meet 'The One' - the coffee blend that started it all and remains our most beloved creation. This perfectly balanced medium roast combines beans from multiple origins to create a harmonious cup that satisfies every coffee lover's desires.",
+    origin: "Brazilian & Guatemalan Blend",
+    roastLevel: "Medium",
+    tastingNotes: ["Milk Chocolate", "Vanilla", "Roasted Nuts", "Subtle Spice"],
+    brewingTips: "Versatile brewing options - excellent with drip coffee makers, espresso machines, or cold brew. Use 1:15 ratio for hot brewing, 1:8 for cold brew. Water temperature: 195-205°F.",
+    story: "This is the coffee that defined our roastery. After countless experiments and taste tests, 'The One' emerged as the perfect everyday coffee - approachable yet sophisticated, familiar yet exciting. It's the coffee we'd choose if we could only have one for the rest of our lives."
+  },
+  {
+    id: "artem",
+    name: "Artem",
+    description: "Ground coffee, light roast",
+    price: "$19.99",
+    image: "https://api.builder.io/api/v1/image/assets/TEMP/df6040172890a6e85aa4631e81260c6e7af8170a?width=1633",
+    fullDescription: "Artem embodies the artistry of coffee craftsmanship. This light roast showcases the pure, unadulterated flavors of single-origin Kenyan beans, processed using traditional methods that have been passed down through generations of coffee farmers.",
+    origin: "Kenyan AA",
+    roastLevel: "Light",
+    tastingNotes: ["Black Currant", "Wine-like Acidity", "Tropical Fruits", "Clean Finish"],
+    brewingTips: "Ideal for manual brewing methods like V60 or Kalita Wave. Use 1:17 coffee-to-water ratio. Water temperature: 190-200°F. Slow, circular pouring technique recommended.",
+    story: "Named after the Greek goddess Artemis, protector of nature, Artem celebrates the natural beauty of coffee in its purest form. These beans are grown at 1,800 meters above sea level in Kenya's Nyeri region, where volcanic soil and perfect climate conditions create exceptional coffee."
+  },
+  {
+    id: "naiss",
+    name: "Naiss",
+    description: "Ground coffee, medium roast",
+    price: "$19.99",
+    image: "https://api.builder.io/api/v1/image/assets/TEMP/724a97d947df52f9f9e0e6751f93e6609194ef90?width=1633",
+    fullDescription: "Naiss represents the rebirth of classic coffee traditions with modern roasting techniques. This medium roast brings together the best of both worlds - time-honored flavor profiles with contemporary precision to create a truly memorable coffee experience.",
+    origin: "Honduran Single Origin",
+    roastLevel: "Medium",
+    tastingNotes: ["Brown Sugar", "Cocoa", "Red Apple", "Cinnamon"],
+    brewingTips: "Excellent for espresso or traditional drip brewing. Use 1:15 ratio for drip, 1:2 for espresso. Water temperature: 200-205°F. Extraction time: 25-30 seconds for espresso.",
+    story: "Naiss emerged from our desire to honor traditional coffee culture while embracing innovation. Sourced from family-owned farms in Honduras' Marcala region, these beans represent generations of coffee farming expertise combined with our modern roasting philosophy."
+  },
+  {
+    id: "krishna",
+    name: "Krishna",
+    description: "Ground coffee, medium roast",
+    price: "$19.99",
+    image: "https://api.builder.io/api/v1/image/assets/TEMP/3cd981d3c93585ba1c34c889496d593e1141c7ce?width=1635",
+    fullDescription: "Krishna brings wisdom and depth to your coffee ritual. This medium roast blend combines beans from the mystical coffee regions of India, where monsoon winds and ancient growing practices create beans with unparalleled character and complexity.",
+    origin: "Indian Monsoon Malabar",
+    roastLevel: "Medium",
+    tastingNotes: ["Earthy Undertones", "Dark Chocolate", "Cardamom", "Smoky Finish"],
+    brewingTips: "Perfect for French press or Turkish coffee preparation. Use 1:14 coffee-to-water ratio. Water temperature: 195-205°F. Allow 4-5 minutes steeping time for full flavor development.",
+    story: "Named after the Hindu deity associated with wisdom and protection, Krishna coffee embodies the spiritual connection between farmer, roaster, and coffee lover. The unique monsoon processing method, where beans are exposed to monsoon winds, creates a distinctive flavor that has been cherished for centuries."
+  }
+];
+
+export function getProductById(id: string): Product | undefined {
+  return products.find(product => product.id === id);
+}
+
+export function getAllProducts(): Product[] {
+  return products;
+}
