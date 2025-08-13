@@ -78,13 +78,9 @@ export default function ProductDetail() {
       </nav>
 
       {/* Hero Section */}
-      <section 
+      <section
         ref={heroRef}
-        className="opacity-0 translate-y-8 transition-all duration-1000 ease-out data-[animate=true]:opacity-100 data-[animate=true]:translate-y-0"
-        style={{ 
-          animation: "none",
-          transition: "opacity 1s ease-out, transform 1s ease-out"
-        }}
+        className="opacity-0 translate-y-4 transition-all duration-700 ease-out"
       >
         <div className="container mx-auto px-4 py-12">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -153,13 +149,9 @@ export default function ProductDetail() {
       </section>
 
       {/* Details Section */}
-      <section 
+      <section
         ref={detailsRef}
-        className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-300"
-        style={{ 
-          animation: "none",
-          transition: "opacity 1s ease-out 0.3s, transform 1s ease-out 0.3s"
-        }}
+        className="opacity-0 translate-y-4 transition-all duration-700 ease-out"
       >
         <div className="bg-koffee-gray py-16">
           <div className="container mx-auto px-4">
@@ -205,13 +197,9 @@ export default function ProductDetail() {
       </section>
 
       {/* Story Section */}
-      <section 
+      <section
         ref={storyRef}
-        className="opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-600"
-        style={{ 
-          animation: "none",
-          transition: "opacity 1s ease-out 0.6s, transform 1s ease-out 0.6s"
-        }}
+        className="opacity-0 translate-y-4 transition-all duration-700 ease-out"
       >
         <div className="container mx-auto px-4 py-16">
           <div className="max-w-4xl mx-auto text-center">
