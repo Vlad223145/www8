@@ -169,24 +169,85 @@ export default function ProductDetail() {
         <div className="bg-koffee-gray py-16">
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-2 gap-12">
-              {/* Tasting Notes */}
+              {/* Tasting Notes & Flavor Profile */}
               <div className="bg-white rounded-3xl p-8">
-                <h3 className="text-2xl font-bold text-koffee-dark-blue mb-6">Tasting Notes</h3>
-                <div className="flex flex-wrap gap-3 mb-6">
+                <h3 className="text-2xl font-bold text-koffee-dark-blue mb-6">Tasting Notes & Flavor Profile</h3>
+                <div className="flex flex-wrap gap-3 mb-8">
                   {product.tastingNotes.map((note, index) => (
-                    <Badge key={index} variant="secondary" className="bg-koffee-green text-koffee-dark-blue">
+                    <Badge key={index} variant="secondary" className="bg-koffee-green text-koffee-dark-blue px-3 py-1">
                       {note}
                     </Badge>
                   ))}
                 </div>
-                <div className="space-y-4">
+
+                {/* Flavor Profile Bars */}
+                <div className="space-y-4 mb-6">
                   <div>
-                    <h4 className="font-semibold text-koffee-dark-blue mb-2">Origin</h4>
-                    <p className="text-koffee-text-gray">{product.origin}</p>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium text-koffee-dark-blue">Intensity</span>
+                      <span className="text-sm text-koffee-text-gray">{product.intensity}/10</span>
+                    </div>
+                    <div className="w-full bg-koffee-gray rounded-full h-2">
+                      <div
+                        className="bg-koffee-purple h-2 rounded-full transition-all duration-500"
+                        style={{ width: `${product.intensity * 10}%` }}
+                      ></div>
+                    </div>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-koffee-dark-blue mb-2">Roast Level</h4>
-                    <p className="text-koffee-text-gray">{product.roastLevel}</p>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium text-koffee-dark-blue">Acidity</span>
+                      <span className="text-sm text-koffee-text-gray">{product.acidity}/10</span>
+                    </div>
+                    <div className="w-full bg-koffee-gray rounded-full h-2">
+                      <div
+                        className="bg-koffee-orange h-2 rounded-full transition-all duration-500"
+                        style={{ width: `${product.acidity * 10}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium text-koffee-dark-blue">Body</span>
+                      <span className="text-sm text-koffee-text-gray">{product.body}/10</span>
+                    </div>
+                    <div className="w-full bg-koffee-gray rounded-full h-2">
+                      <div
+                        className="bg-koffee-brown h-2 rounded-full transition-all duration-500"
+                        style={{ width: `${product.body * 10}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium text-koffee-dark-blue">Sweetness</span>
+                      <span className="text-sm text-koffee-text-gray">{product.sweetness}/10</span>
+                    </div>
+                    <div className="w-full bg-koffee-gray rounded-full h-2">
+                      <div
+                        className="bg-koffee-green h-2 rounded-full transition-all duration-500"
+                        style={{ width: `${product.sweetness * 10}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <h4 className="font-semibold text-koffee-dark-blue mb-2">Varietals</h4>
+                    <p className="text-koffee-text-gray">{product.varietals.join(', ')}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-koffee-dark-blue mb-2">Harvest Season</h4>
+                    <p className="text-koffee-text-gray">{product.harvest}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-koffee-dark-blue mb-2">Processing Method</h4>
+                    <p className="text-koffee-text-gray">{product.processingMethod}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-koffee-dark-blue mb-2">Growing Altitude</h4>
+                    <p className="text-koffee-text-gray">{product.altitude}</p>
                   </div>
                 </div>
               </div>
