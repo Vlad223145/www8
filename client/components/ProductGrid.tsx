@@ -1,34 +1,39 @@
 import { Link } from "react-router-dom";
 import { getAllProducts } from "@shared/products";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback, useMemo } from "react";
 
 export default function ProductGrid() {
   const products = getAllProducts();
   const gridRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: "0px 0px -50px 0px"
-    };
+  const handleIntersection = useCallback((entries: IntersectionObserverEntry[]) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting && !entry.target.getAttribute('data-animated')) {
+        setTimeout(() => {
+          entry.target.classList.add("animate-in");
+          entry.target.setAttribute('data-animated', 'true');
+        }, index * 50);
+      }
+    });
+  }, []);
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add("animate-in");
-          }, index * 100);
-        }
-      });
-    }, observerOptions);
+  const observerOptions = useMemo(() => ({
+    threshold: 0.1,
+    rootMargin: "0px 0px -30px 0px"
+  }), []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(handleIntersection, observerOptions);
 
     const productCards = gridRef.current?.querySelectorAll('.product-card');
     productCards?.forEach((card) => {
-      observer.observe(card);
+      if (!card.getAttribute('data-animated')) {
+        observer.observe(card);
+      }
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [handleIntersection, observerOptions]);
 
   return (
     <section className="bg-koffee-gray rounded-3xl p-4">
@@ -63,11 +68,7 @@ export default function ProductGrid() {
           <Link
             key={product.id}
             to={`/product/${product.id}`}
-            className="product-card opacity-0 translate-y-8 transition-all duration-700 ease-out group"
-            style={{
-              animation: "none",
-              transition: "opacity 0.7s ease-out, transform 0.7s ease-out"
-            }}
+            className="product-card opacity-0 translate-y-4 transition-all duration-500 ease-out group"
           >
             <div className="bg-white rounded-2xl overflow-hidden transform group-hover:scale-[1.02] group-hover:shadow-xl transition-all duration-300">
               <div className="aspect-[4/3] overflow-hidden">
