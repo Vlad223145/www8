@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { getAllProducts } from '@shared/products';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useCallback, useMemo } from 'react';
 import Navigation from '../components/Navigation';
 import Newsletter from '../components/Newsletter';
 import Footer from '../components/Footer';
@@ -10,37 +10,43 @@ export default function Shop() {
   const heroRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: "0px 0px -50px 0px"
-    };
+  const handleIntersection = useCallback((entries: IntersectionObserverEntry[]) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting && !entry.target.getAttribute('data-animated')) {
+        setTimeout(() => {
+          entry.target.classList.add("animate-in");
+          entry.target.setAttribute('data-animated', 'true');
+        }, index * 100);
+      }
+    });
+  }, []);
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add("animate-in");
-          }, index * 150);
-        }
-      });
-    }, observerOptions);
+  const observerOptions = useMemo(() => ({
+    threshold: 0.1,
+    rootMargin: "0px 0px -30px 0px"
+  }), []);
+
+  useEffect(() => {
+    // Prevent auto-scroll
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const observer = new IntersectionObserver(handleIntersection, observerOptions);
 
     // Observe hero section
-    if (heroRef.current) {
+    if (heroRef.current && !heroRef.current.getAttribute('data-animated')) {
       observer.observe(heroRef.current);
     }
 
     // Observe product cards
     const productCards = gridRef.current?.querySelectorAll('.product-card');
-    productCards?.forEach((card, index) => {
-      setTimeout(() => {
+    productCards?.forEach((card) => {
+      if (!card.getAttribute('data-animated')) {
         observer.observe(card);
-      }, index * 50);
+      }
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [handleIntersection, observerOptions]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -50,11 +56,7 @@ export default function Shop() {
         {/* Hero Header */}
         <section 
           ref={heroRef}
-          className="bg-koffee-purple rounded-3xl py-28 px-28 text-center opacity-0 translate-y-8 transition-all duration-1000 ease-out"
-          style={{ 
-            animation: "none",
-            transition: "opacity 1s ease-out, transform 1s ease-out"
-          }}
+          className="bg-koffee-purple rounded-3xl py-28 px-28 text-center opacity-0 translate-y-4 transition-all duration-700 ease-out"
         >
           <div className="pt-10">
             <h1 className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] mb-2">
@@ -73,11 +75,7 @@ export default function Shop() {
               <Link 
                 key={product.id} 
                 to={`/product/${product.id}`}
-                className="product-card opacity-0 translate-y-8 transition-all duration-700 ease-out group"
-                style={{ 
-                  animation: "none",
-                  transition: "opacity 0.7s ease-out, transform 0.7s ease-out"
-                }}
+                className="product-card opacity-0 translate-y-4 transition-all duration-500 ease-out group"
               >
                 <div className="bg-white rounded-2xl overflow-hidden transform group-hover:scale-[1.02] group-hover:shadow-xl transition-all duration-300">
                   <div className="aspect-[4/3] overflow-hidden">
