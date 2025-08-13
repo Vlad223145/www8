@@ -104,9 +104,14 @@ export default function ProductDetail() {
                 <h1 className="text-5xl lg:text-6xl font-bold text-koffee-dark-blue mb-4 font-archivo">
                   {product.name}
                 </h1>
-                <p className="text-xl text-koffee-text-gray leading-relaxed">
+                <p className="text-xl text-koffee-text-gray leading-relaxed mb-6">
                   {product.fullDescription}
                 </p>
+                <div className="bg-white/50 rounded-2xl p-6 backdrop-blur-sm">
+                  <p className="text-koffee-text-gray leading-relaxed">
+                    {product.detailedDescription}
+                  </p>
+                </div>
               </div>
 
               <div className="flex items-center gap-4">
