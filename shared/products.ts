@@ -139,11 +139,20 @@ export const products: Product[] = [
     price: "$19.99",
     image: "https://api.builder.io/api/v1/image/assets/TEMP/3cd981d3c93585ba1c34c889496d593e1141c7ce?width=1635",
     fullDescription: "Krishna brings wisdom and depth to your coffee ritual. This medium roast blend combines beans from the mystical coffee regions of India, where monsoon winds and ancient growing practices create beans with unparalleled character and complexity.",
-    origin: "Indian Monsoon Malabar",
+    detailedDescription: "Krishna represents one of the most unique and historically significant coffee processing methods in the world - the legendary Monsoon Malabar process that originated in colonial India. Sourced from the Western Ghats of Karnataka and Kerala, at elevations between 1,000-1,600 meters, these beans undergo a transformation that's both ancient and extraordinary. The process begins with carefully selected Arabica beans, primarily Kent and S795 varietals that were developed specifically for Indian growing conditions. During the monsoon season (June to September), the green beans are stored in special warehouses where they're exposed to the humid monsoon winds for 12-16 weeks. This exposure causes the beans to swell, lose acidity, and develop their characteristic pale golden color and distinctive flavor profile. The monsoon processing was accidentally discovered in the 16th century when coffee shipped from India to Europe would arrive transformed by the long sea voyage and humid conditions. Today, this process is carefully controlled and monitored to ensure consistency and quality. Our medium roast brings out the full character of these unique beans while preserving their distinctive monsoon characteristics. The result is a coffee unlike any other - deeply earthy with rich, complex undertones that speak to centuries of tradition. The cup begins with pronounced earthy notes that ground you in the present moment, followed by waves of dark chocolate that provide richness and depth. Exotic cardamom spice notes dance on the mid-palate, a nod to India's spice heritage, while a distinctive smoky finish creates a satisfying conclusion that lingers long after the last sip. The body is full and syrupy, with low acidity that makes this coffee incredibly smooth and approachable.",
+    origin: "Indian Monsoon Malabar - Western Ghats",
     roastLevel: "Medium",
-    tastingNotes: ["Earthy Undertones", "Dark Chocolate", "Cardamom", "Smoky Finish"],
-    brewingTips: "Perfect for French press or Turkish coffee preparation. Use 1:14 coffee-to-water ratio. Water temperature: 195-205°F. Allow 4-5 minutes steeping time for full flavor development.",
-    story: "Named after the Hindu deity associated with wisdom and protection, Krishna coffee embodies the spiritual connection between farmer, roaster, and coffee lover. The unique monsoon processing method, where beans are exposed to monsoon winds, creates a distinctive flavor that has been cherished for centuries."
+    tastingNotes: ["Earthy Undertones", "Dark Chocolate", "Cardamom", "Smoky Finish", "Leather", "Tobacco"],
+    brewingTips: "Perfect for French press or Turkish coffee preparation. Use 1:14 coffee-to-water ratio. Water temperature: 195-205°F. Allow 4-5 minutes steeping time for full flavor development. Also excellent for cold brew - use 1:8 ratio and steep for 12-24 hours.",
+    story: "Named after the Hindu deity associated with wisdom and protection, Krishna coffee embodies the spiritual connection between farmer, roaster, and coffee lover. The unique monsoon processing method, where beans are exposed to monsoon winds, creates a distinctive flavor that has been cherished for centuries. Our partnership with cooperatives in the Chikmagalur and Coorg regions supports traditional farming communities while preserving this ancient processing technique. The farmers we work with view coffee cultivation as a spiritual practice, tending to their plants with the same devotion they bring to their daily prayers.",
+    processingMethod: "Monsoon Malabar (16-week exposure)",
+    altitude: "1,000-1,600m",
+    harvest: "November - February",
+    varietals: ["Kent", "S795"],
+    intensity: 8,
+    acidity: 3,
+    body: 9,
+    sweetness: 5
   }
 ];
 
