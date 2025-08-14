@@ -12,6 +12,10 @@ export default function ProductDetail() {
   const heroRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
   const storyRef = useRef<HTMLDivElement>(null);
+  const { addToCart, cartItem, setIsCartOpen } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+
+  const isInCart = cartItem?.product.id === product?.id;
 
   // Prevent auto-scroll to top
   useEffect(() => {
