@@ -80,17 +80,17 @@ export default function Shop() {
     <div className="min-h-screen bg-white">
       <Navigation />
       
-      <main className="max-w-[2560px] mx-auto p-4 pt-32 space-y-4">
+      <main className="max-w-[2560px] mx-auto p-2 md:p-4 pt-20 md:pt-32 space-y-4">
         {/* Hero Header */}
-        <section 
+        <section
           ref={heroRef}
-          className="bg-koffee-purple rounded-3xl py-28 px-28 text-center opacity-0 translate-y-4 transition-all duration-700 ease-out"
+          className="bg-koffee-purple rounded-3xl py-16 md:py-28 px-8 md:px-28 text-center opacity-0 translate-y-4 transition-all duration-700 ease-out"
         >
-          <div className="pt-10">
-            <h1 className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] mb-2">
+          <div className="pt-4 md:pt-10">
+            <h1 className="text-white font-archivo text-[80px] md:text-[175px] font-semibold leading-[85px] md:leading-[190px] tracking-[-3px] md:tracking-[-7px] mb-2">
               SHOP
             </h1>
-            <p className="text-white font-inter text-[34px] font-bold leading-[40px] tracking-[-1.02px]">
+            <p className="text-white font-inter text-[18px] md:text-[34px] font-bold leading-[22px] md:leading-[40px] tracking-[-0.5px] md:tracking-[-1.02px]">
               Goodness to your doorstep.
             </p>
           </div>
