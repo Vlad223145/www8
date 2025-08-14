@@ -345,7 +345,7 @@ export default function ProductDetail() {
                 className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-8 py-6 text-lg"
               >
                 <Check className="w-5 h-5 mr-2" />
-                In Cart - {product.price}
+                In Cart
               </Button>
             ) : (
               <Button
@@ -358,7 +358,7 @@ export default function ProductDetail() {
                 className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-8 py-6 text-lg"
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
-                {justAdded ? 'Added!' : `Add to Cart - ${product.price}`}
+                {justAdded ? 'Added!' : 'Get Free Sample'}
               </Button>
             )}
             <Link to="/shop">
