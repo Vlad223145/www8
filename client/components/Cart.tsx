@@ -9,11 +9,19 @@ export default function Cart() {
   // Prevent body scroll when cart is open
   useEffect(() => {
     if (isCartOpen) {
-      const originalStyle = window.getComputedStyle(document.body).overflow;
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = originalStyle;
-      };
+      try {
+        const originalStyle = window.getComputedStyle(document.body).overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+          try {
+            document.body.style.overflow = originalStyle;
+          } catch (error) {
+            console.warn('Error restoring body overflow:', error);
+          }
+        };
+      } catch (error) {
+        console.warn('Error setting body overflow:', error);
+      }
     }
   }, [isCartOpen]);
 
