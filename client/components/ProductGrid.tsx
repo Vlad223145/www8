@@ -61,9 +61,9 @@ export default function ProductGrid() {
   return (
     <section className="bg-koffee-gray rounded-3xl p-4">
       {/* Header Section */}
-      <div className="text-center py-20 px-4">
+      <div className="text-center py-10 md:py-20 px-4">
         <div className="flex justify-center mb-5">
-          <div className="w-[60px] h-[60px] bg-koffee-green rounded-full border border-koffee-dark-blue flex items-center justify-center relative">
+          <div className="w-[40px] md:w-[60px] h-[40px] md:h-[60px] bg-koffee-green rounded-full border border-koffee-dark-blue flex items-center justify-center relative">
             <svg width="60" height="61" viewBox="0 0 60 61" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g clipPath="url(#clip0_1_4231)">
                 <path d="M0.382004 30.4999C0.382004 14.1469 13.639 0.889893 29.992 0.889893C46.346 0.889893 59.603 14.1469 59.603 30.4999C59.603 46.8529 46.346 60.1099 29.992 60.1099C13.639 60.1099 0.382004 46.8529 0.382004 30.4999Z" fill="#93F3AA" stroke="#1D1A40" strokeWidth="0.779221" strokeLinejoin="round"/>
