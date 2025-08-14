@@ -46,6 +46,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [cartItem]);
 
   const addToCart = (product: Product) => {
+    // If there's already an item and it's different, show replacement warning
+    if (cartItem && cartItem.product.id !== product.id) {
+      toast({
+        title: "Item Replaced",
+        description: `${cartItem.product.name} was replaced with ${product.name}`,
+        duration: 3000,
+      });
+    } else if (!cartItem) {
+      toast({
+        title: "Added to Cart",
+        description: `${product.name} added to your cart`,
+        duration: 2000,
+      });
+    }
+
     // Since limit is 1, replace any existing item
     setCartItem({
       product,
