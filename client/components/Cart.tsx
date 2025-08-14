@@ -73,8 +73,8 @@ export default function Cart() {
                       {cartItem.product.description}
                     </p>
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-koffee-dark-blue">
-                        {cartItem.product.price}
+                      <span className="font-bold text-koffee-green bg-koffee-green/20 px-3 py-1 rounded-full">
+                        Free Sample
                       </span>
                       <button
                         onClick={removeFromCart}
