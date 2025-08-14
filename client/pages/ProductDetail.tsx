@@ -171,7 +171,7 @@ export default function ProductDetail() {
                       className="bg-koffee-purple hover:bg-koffee-purple/90 text-white px-8 py-6 text-lg"
                     >
                       <ShoppingCart className="w-5 h-5 mr-2" />
-                      {justAdded ? 'Added!' : 'Add to Cart'}
+                      {justAdded ? 'Added!' : 'Get Free Sample'}
                     </Button>
                   )}
                 </div>
