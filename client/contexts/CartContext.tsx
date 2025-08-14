@@ -1,0 +1,83 @@
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { Product } from '@shared/products';
+
+interface CartItem {
+  product: Product;
+  quantity: number;
+}
+
+interface CartContextType {
+  cartItem: CartItem | null;
+  addToCart: (product: Product) => void;
+  removeFromCart: () => void;
+  isCartOpen: boolean;
+  setIsCartOpen: (open: boolean) => void;
+  cartCount: number;
+}
+
+const CartContext = createContext<CartContextType | undefined>(undefined);
+
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [cartItem, setCartItem] = useState<CartItem | null>(null);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Load cart from localStorage on mount
+  useEffect(() => {
+    const savedCart = localStorage.getItem('koffee-cart');
+    if (savedCart) {
+      try {
+        const parsed = JSON.parse(savedCart);
+        setCartItem(parsed);
+      } catch (error) {
+        console.error('Error loading cart from localStorage:', error);
+        localStorage.removeItem('koffee-cart');
+      }
+    }
+  }, []);
+
+  // Save cart to localStorage whenever it changes
+  useEffect(() => {
+    if (cartItem) {
+      localStorage.setItem('koffee-cart', JSON.stringify(cartItem));
+    } else {
+      localStorage.removeItem('koffee-cart');
+    }
+  }, [cartItem]);
+
+  const addToCart = (product: Product) => {
+    // Since limit is 1, replace any existing item
+    setCartItem({
+      product,
+      quantity: 1
+    });
+  };
+
+  const removeFromCart = () => {
+    setCartItem(null);
+  };
+
+  const cartCount = cartItem ? 1 : 0;
+
+  return (
+    <CartContext.Provider
+      value={{
+        cartItem,
+        addToCart,
+        removeFromCart,
+        isCartOpen,
+        setIsCartOpen,
+        cartCount
+      }}
+    >
+      {children}
+    </CartContext.Provider>
+  );
+}
+
+export function useCart() {
+  const context = useContext(CartContext);
+  if (context === undefined) {
+    throw new Error('useCart must be used within a CartProvider');
+  }
+  return context;
+}
