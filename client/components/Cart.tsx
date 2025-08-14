@@ -106,14 +106,14 @@ export default function Cart() {
               <div className="bg-koffee-dark-blue rounded-2xl p-4 text-white">
                 <div className="flex justify-between items-center mb-4">
                   <span className="text-lg">Total</span>
-                  <span className="text-2xl font-bold">{cartItem.product.price}</span>
+                  <span className="text-2xl font-bold text-koffee-green">FREE</span>
                 </div>
-                <Button 
+                <Button
                   className="w-full bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 font-semibold"
                   size="lg"
                 >
                   <ShoppingCart className="w-4 h-4 mr-2" />
-                  Proceed to Checkout
+                  Request Free Sample
                 </Button>
               </div>
 
