@@ -153,8 +153,8 @@ export default function Contact() {
         </div>
 
         {/* Contact Form */}
-        <div className="bg-koffee-gray rounded-3xl p-8">
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="bg-koffee-gray rounded-3xl p-4 md:p-8">
+          <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
             {/* Name Field */}
             <div>
               <label htmlFor="name" className="block text-sm font-semibold text-koffee-dark-blue mb-2">
