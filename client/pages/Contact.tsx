@@ -91,21 +91,21 @@ export default function Contact() {
       <div className="min-h-screen bg-white">
         <Navigation />
         
-        <main className="max-w-2xl mx-auto p-4 pt-32">
-          <div className="bg-koffee-gray rounded-3xl p-8 text-center">
-            <div className="w-16 h-16 bg-koffee-green rounded-full flex items-center justify-center mx-auto mb-6">
-              <Send className="w-8 h-8 text-koffee-dark-blue" />
+        <main className="max-w-2xl mx-auto p-2 md:p-4 pt-20 md:pt-32">
+          <div className="bg-koffee-gray rounded-3xl p-4 md:p-8 text-center">
+            <div className="w-12 md:w-16 h-12 md:h-16 bg-koffee-green rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
+              <Send className="w-6 md:w-8 h-6 md:h-8 text-koffee-dark-blue" />
             </div>
-            
-            <h1 className="text-3xl font-bold text-koffee-dark-blue mb-4 font-archivo">
+
+            <h1 className="text-2xl md:text-3xl font-bold text-koffee-dark-blue mb-3 md:mb-4 font-archivo">
               Message Sent Successfully!
             </h1>
-            
-            <p className="text-koffee-text-gray mb-8">
+
+            <p className="text-sm md:text-base text-koffee-text-gray mb-6 md:mb-8">
               Thank you for contacting us. We'll get back to you within 24 hours.
             </p>
-            
-            <div className="flex gap-4 justify-center">
+
+            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
               <Button 
                 onClick={() => {
                   setIsSubmitted(false);
