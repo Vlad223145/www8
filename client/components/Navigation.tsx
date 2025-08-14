@@ -54,6 +54,19 @@ export default function Navigation() {
             <a href="#" className="text-koffee-dark-blue font-inter font-semibold text-base leading-6">
               Contact
             </a>
+
+            {/* Cart Button */}
+            <button
+              onClick={() => setIsCartOpen(true)}
+              className="relative bg-koffee-dark-blue text-white rounded-full p-3 hover:bg-koffee-dark-blue/90 transition-colors"
+            >
+              <ShoppingCart className="w-5 h-5" />
+              {cartCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-koffee-orange text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
+            </button>
           </div>
         </div>
       </div>
