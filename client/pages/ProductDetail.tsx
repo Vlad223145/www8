@@ -105,19 +105,19 @@ export default function ProductDetail() {
         ref={heroRef}
         className="opacity-0 translate-y-4 transition-all duration-700 ease-out"
       >
-        <div className="container mx-auto px-4 py-12">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="container mx-auto px-2 md:px-4 py-6 md:py-12">
+          <div className="grid lg:grid-cols-2 gap-6 md:gap-12 items-center">
             {/* Product Image */}
             <div className="relative">
-              <div className="aspect-square rounded-3xl overflow-hidden bg-koffee-gray p-8">
+              <div className="aspect-square rounded-3xl overflow-hidden bg-koffee-gray p-4 md:p-8">
                 <img
                   src={product.image}
                   alt={product.name}
                   className="w-full h-full object-contain transform hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="absolute -top-4 -right-4 bg-koffee-green rounded-full w-16 h-16 flex items-center justify-center shadow-lg">
-                <Coffee className="w-8 h-8 text-koffee-dark-blue" />
+              <div className="absolute -top-2 md:-top-4 -right-2 md:-right-4 bg-koffee-green rounded-full w-12 md:w-16 h-12 md:h-16 flex items-center justify-center shadow-lg">
+                <Coffee className="w-6 md:w-8 h-6 md:h-8 text-koffee-dark-blue" />
               </div>
             </div>
 
