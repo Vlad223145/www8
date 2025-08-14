@@ -1,9 +1,10 @@
 import { useParams, Link } from "react-router-dom";
 import { getProductById } from "@shared/products";
-import { ArrowLeft, ShoppingCart, Star, Coffee, MapPin, Thermometer } from "lucide-react";
+import { ArrowLeft, ShoppingCart, Star, Coffee, MapPin, Thermometer, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useEffect, useRef, useCallback, useMemo } from "react";
+import { useEffect, useRef, useCallback, useMemo, useState } from "react";
+import { useCart } from "@/contexts/CartContext";
 
 export default function ProductDetail() {
   const { productId } = useParams<{ productId: string }>();
