@@ -147,8 +147,8 @@ export default function ProductDetail() {
               </div>
 
               <div className="flex items-center justify-between">
-                <div className="text-4xl font-bold text-koffee-dark-blue">
-                  {product.price}
+                <div className="text-2xl font-bold text-koffee-green bg-koffee-green/10 px-6 py-3 rounded-full">
+                  Free Sample
                 </div>
                 <div className="flex gap-3">
                   {isInCart ? (
