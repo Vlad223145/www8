@@ -342,9 +342,9 @@ export default function ProductDetail() {
               <Button
                 size="lg"
                 onClick={() => setIsCartOpen(true)}
-                className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-8 py-6 text-lg"
+                className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-6 md:px-8 py-4 md:py-6 text-base md:text-lg"
               >
-                <Check className="w-5 h-5 mr-2" />
+                <Check className="w-4 md:w-5 h-4 md:h-5 mr-2" />
                 In Cart
               </Button>
             ) : (
@@ -355,14 +355,14 @@ export default function ProductDetail() {
                   setJustAdded(true);
                   setTimeout(() => setJustAdded(false), 2000);
                 }}
-                className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-8 py-6 text-lg"
+                className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-6 md:px-8 py-4 md:py-6 text-base md:text-lg"
               >
-                <ShoppingCart className="w-5 h-5 mr-2" />
+                <ShoppingCart className="w-4 md:w-5 h-4 md:h-5 mr-2" />
                 {justAdded ? 'Added!' : 'Get Free Sample'}
               </Button>
             )}
             <Link to="/shop">
-              <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-koffee-dark-blue px-8 py-6 text-lg">
+              <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-koffee-dark-blue px-6 md:px-8 py-4 md:py-6 text-base md:text-lg">
                 Explore More Coffees
               </Button>
             </Link>
