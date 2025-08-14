@@ -1,8 +1,8 @@
 export default function Hero() {
   return (
-    <section className="relative min-h-[820px] bg-koffee-purple rounded-3xl p-4 pt-36 flex flex-col items-center">
+    <section className="relative min-h-[400px] md:min-h-[820px] bg-koffee-purple rounded-3xl p-2 md:p-4 pt-20 md:pt-36 flex flex-col items-center overflow-hidden">
       {/* Hero Content */}
-      <div className="relative w-full max-w-[930px] h-[609px] flex items-center justify-center">
+      <div className="relative w-full max-w-[930px] h-[300px] md:h-[609px] flex items-center justify-center">
         {/* Coffee Image 1 - rotated */}
         <div className="absolute left-[241px] top-[-1px] w-[280px] h-[205px] -rotate-[10deg] z-10">
           <img
