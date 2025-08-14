@@ -320,10 +320,29 @@ export default function ProductDetail() {
             Order now and taste the difference quality makes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-8 py-6 text-lg">
-              <ShoppingCart className="w-5 h-5 mr-2" />
-              Add to Cart - {product.price}
-            </Button>
+            {isInCart ? (
+              <Button
+                size="lg"
+                onClick={() => setIsCartOpen(true)}
+                className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-8 py-6 text-lg"
+              >
+                <Check className="w-5 h-5 mr-2" />
+                In Cart - {product.price}
+              </Button>
+            ) : (
+              <Button
+                size="lg"
+                onClick={() => {
+                  addToCart(product);
+                  setJustAdded(true);
+                  setTimeout(() => setJustAdded(false), 2000);
+                }}
+                className="bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 px-8 py-6 text-lg"
+              >
+                <ShoppingCart className="w-5 h-5 mr-2" />
+                {justAdded ? 'Added!' : `Add to Cart - ${product.price}`}
+              </Button>
+            )}
             <Link to="/shop">
               <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-koffee-dark-blue px-8 py-6 text-lg">
                 Explore More Coffees
