@@ -132,10 +132,31 @@ export default function ProductDetail() {
                 <div className="text-4xl font-bold text-koffee-dark-blue">
                   {product.price}
                 </div>
-                <Button size="lg" className="bg-koffee-purple hover:bg-koffee-purple/90 text-white px-8 py-6 text-lg">
-                  <ShoppingCart className="w-5 h-5 mr-2" />
-                  Add to Cart
-                </Button>
+                <div className="flex gap-3">
+                  {isInCart ? (
+                    <Button
+                      size="lg"
+                      onClick={() => setIsCartOpen(true)}
+                      className="bg-koffee-green hover:bg-koffee-green/90 text-koffee-dark-blue px-8 py-6 text-lg"
+                    >
+                      <Check className="w-5 h-5 mr-2" />
+                      In Cart
+                    </Button>
+                  ) : (
+                    <Button
+                      size="lg"
+                      onClick={() => {
+                        addToCart(product);
+                        setJustAdded(true);
+                        setTimeout(() => setJustAdded(false), 2000);
+                      }}
+                      className="bg-koffee-purple hover:bg-koffee-purple/90 text-white px-8 py-6 text-lg"
+                    >
+                      <ShoppingCart className="w-5 h-5 mr-2" />
+                      {justAdded ? 'Added!' : 'Add to Cart'}
+                    </Button>
+                  )}
+                </div>
               </div>
 
               {/* Quick Info Cards */}
