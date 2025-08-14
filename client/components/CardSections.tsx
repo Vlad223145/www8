@@ -43,33 +43,33 @@ export default function CardSections() {
       </div>
 
       {/* Second Row */}
-      <div className="flex gap-4 h-[500px]">
+      <div className="flex flex-col md:flex-row gap-3 md:gap-4 md:h-[500px]">
         {/* Coffee Image with Circular Badge */}
-        <div className="flex-1 relative rounded-3xl overflow-hidden">
+        <div className="flex-1 relative h-[250px] md:h-full rounded-3xl overflow-hidden">
           <img
             src="https://api.builder.io/api/v1/image/assets/TEMP/6651fcdc6bb4ca1430abe7d5e06818bd2ef1ed03?width=2497"
             alt="Coffee preparation"
             className="w-full h-full object-cover"
           />
-          
+
           {/* Circular Badge with text around border */}
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[207px] h-[207px] bg-white rounded-full flex items-center justify-center">
-            <div className="relative w-[175px] h-[175px]">
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120px] md:w-[207px] h-[120px] md:h-[207px] bg-white rounded-full flex items-center justify-center">
+            <div className="relative w-[100px] md:w-[175px] h-[100px] md:h-[175px]">
               {/* Circular text path */}
               <svg className="absolute inset-0 w-full h-full rotate-[131deg]" viewBox="0 0 175 175">
                 <defs>
                   <path id="circle" d="M 87.5, 87.5 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" />
                 </defs>
-                <text className="fill-koffee-brown text-[17.5px] font-archivo">
+                <text className="fill-koffee-brown text-[10px] md:text-[17.5px] font-archivo">
                   <textPath href="#circle" startOffset="0%">
                     OPEN • NY BRANCH • OPEN • NY BRANCH •
                   </textPath>
                 </text>
               </svg>
-              
+
               {/* Heart icon in center */}
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                <svg width="33" height="29" viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg className="w-[18px] md:w-[33px] h-[16px] md:h-[29px]" viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <g clipPath="url(#clip0_1_3908)">
                     <path d="M33.3281 10.238C33.3281 20.238 18.501 28.3323 17.8696 28.6666C17.7031 28.7561 17.5171 28.803 17.3281 28.803C17.1392 28.803 16.9531 28.7561 16.7867 28.6666C16.1553 28.3323 1.32812 20.238 1.32812 10.238C1.33077 7.88975 2.26478 5.63844 3.92525 3.97798C5.58571 2.31752 7.83702 1.38351 10.1853 1.38086C13.1353 1.38086 15.7181 2.64943 17.3281 4.79372C18.9381 2.64943 21.521 1.38086 24.471 1.38086C26.8193 1.38351 29.0706 2.31752 30.731 3.97798C32.3915 5.63844 33.255 7.88975 33.3281 10.238Z" fill="#80604A"/>
                   </g>
