@@ -319,11 +319,11 @@ export default function ProductDetail() {
         ref={storyRef}
         className="opacity-0 translate-y-4 transition-all duration-700 ease-out"
       >
-        <div className="container mx-auto px-4 py-16">
+        <div className="container mx-auto px-2 md:px-4 py-8 md:py-16">
           <div className="max-w-4xl mx-auto text-center">
-            <h3 className="text-3xl font-bold text-koffee-dark-blue mb-8">The Story Behind {product.name}</h3>
-            <div className="prose prose-lg mx-auto text-koffee-text-gray leading-relaxed">
-              <p>{product.story}</p>
+            <h3 className="text-2xl md:text-3xl font-bold text-koffee-dark-blue mb-6 md:mb-8">The Story Behind {product.name}</h3>
+            <div className="prose prose-sm md:prose-lg mx-auto text-koffee-text-gray leading-relaxed">
+              <p className="text-sm md:text-base">{product.story}</p>
             </div>
           </div>
         </div>
