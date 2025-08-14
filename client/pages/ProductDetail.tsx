@@ -92,10 +92,10 @@ export default function ProductDetail() {
     <div className="min-h-screen bg-background">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto px-2 md:px-4 py-3 md:py-4">
           <Link to="/shop" className="inline-flex items-center text-koffee-dark-blue hover:text-koffee-purple transition-colors">
-            <ArrowLeft className="w-5 h-5 mr-2" />
-            Back to Shop
+            <ArrowLeft className="w-4 md:w-5 h-4 md:h-5 mr-1 md:mr-2" />
+            <span className="text-sm md:text-base">Back to Shop</span>
           </Link>
         </div>
       </nav>
