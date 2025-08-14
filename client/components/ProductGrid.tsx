@@ -102,14 +102,12 @@ export default function ProductGrid() {
                 />
               </div>
               <div className="p-6">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-koffee-dark-blue font-semibold text-lg font-archivo">
+                <div className="mb-2">
+                  <h3 className="text-koffee-dark-blue font-semibold text-lg font-archivo mb-2">
                     {product.name}
                   </h3>
-                  <div className="bg-koffee-gray rounded-full px-3 py-2 flex items-center">
-                    <span className="text-koffee-dark-blue text-sm font-semibold leading-6">
-                      {product.price}
-                    </span>
+                  <div className="bg-koffee-green/20 text-koffee-dark-blue px-3 py-1 rounded-full inline-block">
+                    <span className="text-sm font-semibold">Free Sample</span>
                   </div>
                 </div>
                 <p className="text-koffee-text-gray text-sm font-normal leading-6 mb-3">
