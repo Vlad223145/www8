@@ -210,9 +210,9 @@ export default function ProductDetail() {
         ref={detailsRef}
         className="opacity-0 translate-y-4 transition-all duration-700 ease-out"
       >
-        <div className="bg-koffee-gray py-16">
-          <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-12">
+        <div className="bg-koffee-gray py-8 md:py-16">
+          <div className="container mx-auto px-2 md:px-4">
+            <div className="grid lg:grid-cols-2 gap-6 md:gap-12">
               {/* Tasting Notes & Flavor Profile */}
               <div className="bg-white rounded-3xl p-8">
                 <h3 className="text-2xl font-bold text-koffee-dark-blue mb-6">Tasting Notes & Flavor Profile</h3>
