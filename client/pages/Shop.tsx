@@ -1,39 +1,49 @@
-import { Link } from 'react-router-dom';
-import { getAllProducts } from '@shared/products';
-import { useEffect, useRef, useCallback, useMemo } from 'react';
-import Navigation from '../components/Navigation';
-import Newsletter from '../components/Newsletter';
-import Footer from '../components/Footer';
+import { Link } from "react-router-dom";
+import { getAllProducts } from "@shared/products";
+import { useEffect, useRef, useCallback, useMemo } from "react";
+import Navigation from "../components/Navigation";
+import Newsletter from "../components/Newsletter";
+import Footer from "../components/Footer";
 
 export default function Shop() {
   const products = getAllProducts();
   const heroRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  const handleIntersection = useCallback((entries: IntersectionObserverEntry[]) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting && entry.target instanceof HTMLElement && !entry.target.getAttribute('data-animated')) {
-        setTimeout(() => {
-          if (entry.target instanceof HTMLElement) {
-            entry.target.classList.add("animate-in");
-            entry.target.setAttribute('data-animated', 'true');
-          }
-        }, index * 100);
-      }
-    });
-  }, []);
+  const handleIntersection = useCallback(
+    (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry, index) => {
+        if (
+          entry.isIntersecting &&
+          entry.target instanceof HTMLElement &&
+          !entry.target.getAttribute("data-animated")
+        ) {
+          setTimeout(() => {
+            if (entry.target instanceof HTMLElement) {
+              entry.target.classList.add("animate-in");
+              entry.target.setAttribute("data-animated", "true");
+            }
+          }, index * 100);
+        }
+      });
+    },
+    [],
+  );
 
-  const observerOptions = useMemo(() => ({
-    threshold: 0.1,
-    rootMargin: "0px 0px -30px 0px"
-  }), []);
+  const observerOptions = useMemo(
+    () => ({
+      threshold: 0.1,
+      rootMargin: "0px 0px -30px 0px",
+    }),
+    [],
+  );
 
   useEffect(() => {
     // Prevent auto-scroll
     try {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
-      console.warn('Scroll error:', error);
+      console.warn("Scroll error:", error);
     }
 
     let observer: IntersectionObserver | null = null;
@@ -43,21 +53,28 @@ export default function Shop() {
       observer = new IntersectionObserver(handleIntersection, observerOptions);
 
       // Observe hero section
-      if (heroRef.current && heroRef.current instanceof HTMLElement && !heroRef.current.getAttribute('data-animated')) {
+      if (
+        heroRef.current &&
+        heroRef.current instanceof HTMLElement &&
+        !heroRef.current.getAttribute("data-animated")
+      ) {
         observer.observe(heroRef.current);
         elementsToObserve.push(heroRef.current);
       }
 
       // Observe product cards
-      const productCards = gridRef.current?.querySelectorAll('.product-card');
+      const productCards = gridRef.current?.querySelectorAll(".product-card");
       productCards?.forEach((card) => {
-        if (card instanceof HTMLElement && !card.getAttribute('data-animated')) {
+        if (
+          card instanceof HTMLElement &&
+          !card.getAttribute("data-animated")
+        ) {
           observer!.observe(card);
           elementsToObserve.push(card);
         }
       });
     } catch (error) {
-      console.warn('IntersectionObserver failed to initialize:', error);
+      console.warn("IntersectionObserver failed to initialize:", error);
     }
 
     return () => {
@@ -70,7 +87,7 @@ export default function Shop() {
           });
           observer.disconnect();
         } catch (error) {
-          console.warn('Error cleaning up IntersectionObserver:', error);
+          console.warn("Error cleaning up IntersectionObserver:", error);
         }
       }
     };
@@ -79,7 +96,7 @@ export default function Shop() {
   return (
     <div className="min-h-screen bg-white">
       <Navigation />
-      
+
       <main className="max-w-[2560px] mx-auto p-2 md:p-4 pt-20 md:pt-32 space-y-4">
         {/* Hero Header */}
         <section
@@ -98,10 +115,13 @@ export default function Shop() {
 
         {/* Products Section */}
         <section className="bg-koffee-gray rounded-3xl p-2 md:p-4">
-          <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 p-2 md:p-4">
+          <div
+            ref={gridRef}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 p-2 md:p-4"
+          >
             {products.map((product, index) => (
-              <Link 
-                key={product.id} 
+              <Link
+                key={product.id}
                 to={`/product/${product.id}`}
                 className="product-card opacity-0 translate-y-4 transition-all duration-500 ease-out group"
               >
@@ -122,18 +142,22 @@ export default function Shop() {
                         {product.description}
                       </p>
                       <div className="bg-koffee-green/20 text-koffee-dark-blue px-2 md:px-3 py-1 rounded-full inline-block">
-                        <span className="text-xs md:text-sm font-semibold">Free Sample</span>
+                        <span className="text-xs md:text-sm font-semibold">
+                          Free Sample
+                        </span>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-1">
-                      {product.tastingNotes.slice(0, 2).map((note, noteIndex) => (
-                        <span
-                          key={noteIndex}
-                          className="text-[10px] md:text-xs bg-koffee-green/20 text-koffee-dark-blue px-2 py-1 rounded-full"
-                        >
-                          {note}
-                        </span>
-                      ))}
+                      {product.tastingNotes
+                        .slice(0, 2)
+                        .map((note, noteIndex) => (
+                          <span
+                            key={noteIndex}
+                            className="text-[10px] md:text-xs bg-koffee-green/20 text-koffee-dark-blue px-2 py-1 rounded-full"
+                          >
+                            {note}
+                          </span>
+                        ))}
                     </div>
                   </div>
                 </div>

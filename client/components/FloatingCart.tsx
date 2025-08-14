@@ -1,6 +1,6 @@
-import React from 'react';
-import { ShoppingCart } from 'lucide-react';
-import { useCart } from '@/contexts/CartContext';
+import React from "react";
+import { ShoppingCart } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
 
 export default function FloatingCart() {
   const { cartCount, setIsCartOpen } = useCart();

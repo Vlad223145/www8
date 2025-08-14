@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 export default function Navigation() {
   return (
@@ -34,15 +34,24 @@ export default function Navigation() {
               </defs>
             </svg>
           </div>
-          
+
           <div className="flex items-center gap-3 md:gap-6">
-            <Link to="/" className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6">
+            <Link
+              to="/"
+              className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6"
+            >
               Home
             </Link>
-            <Link to="/shop" className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6">
+            <Link
+              to="/shop"
+              className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6"
+            >
               Shop
             </Link>
-            <Link to="/contact" className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6">
+            <Link
+              to="/contact"
+              className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6"
+            >
               Contact
             </Link>
           </div>

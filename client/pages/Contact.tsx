@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { X, Send, User, Mail, MessageSquare } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import Navigation from '../components/Navigation';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { X, Send, User, Mail, MessageSquare } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Navigation from "../components/Navigation";
 
 interface FormData {
   name: string;
@@ -18,11 +18,11 @@ interface FormErrors {
 
 export default function Contact() {
   const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    message: ''
+    name: "",
+    email: "",
+    message: "",
   });
-  
+
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -32,55 +32,57 @@ export default function Contact() {
 
     // Name validation
     if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
+      newErrors.name = "Name is required";
     } else if (formData.name.trim().length < 2) {
-      newErrors.name = 'Name must be at least 2 characters';
+      newErrors.name = "Name must be at least 2 characters";
     }
 
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = "Email is required";
     } else if (!emailRegex.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email address';
+      newErrors.email = "Please enter a valid email address";
     }
 
     // Message validation
     if (!formData.message.trim()) {
-      newErrors.message = 'Message is required';
+      newErrors.message = "Message is required";
     } else if (formData.message.trim().length < 10) {
-      newErrors.message = 'Message must be at least 10 characters';
+      newErrors.message = "Message must be at least 10 characters";
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    
+    setFormData((prev) => ({ ...prev, [name]: value }));
+
     // Clear error when user starts typing
     if (errors[name as keyof FormErrors]) {
-      setErrors(prev => ({ ...prev, [name]: undefined }));
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) {
       return;
     }
 
     setIsSubmitting(true);
-    
+
     // Simulate API call
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      await new Promise((resolve) => setTimeout(resolve, 2000));
       setIsSubmitted(true);
     } catch (error) {
-      console.error('Error submitting form:', error);
+      console.error("Error submitting form:", error);
     } finally {
       setIsSubmitting(false);
     }
@@ -90,7 +92,7 @@ export default function Contact() {
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
-        
+
         <main className="max-w-2xl mx-auto p-2 md:p-4 pt-20 md:pt-32">
           <div className="bg-koffee-gray rounded-3xl p-4 md:p-8 text-center">
             <div className="w-12 md:w-16 h-12 md:h-16 bg-koffee-green rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
@@ -102,22 +104,26 @@ export default function Contact() {
             </h1>
 
             <p className="text-sm md:text-base text-koffee-text-gray mb-6 md:mb-8">
-              Thank you for contacting us. We'll get back to you within 24 hours.
+              Thank you for contacting us. We'll get back to you within 24
+              hours.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-              <Button 
+              <Button
                 onClick={() => {
                   setIsSubmitted(false);
-                  setFormData({ name: '', email: '', message: '' });
+                  setFormData({ name: "", email: "", message: "" });
                 }}
                 className="bg-koffee-purple text-white hover:bg-koffee-purple/90"
               >
                 Send Another Message
               </Button>
-              
+
               <Link to="/">
-                <Button variant="outline" className="border-koffee-dark-blue text-koffee-dark-blue hover:bg-koffee-dark-blue hover:text-white">
+                <Button
+                  variant="outline"
+                  className="border-koffee-dark-blue text-koffee-dark-blue hover:bg-koffee-dark-blue hover:text-white"
+                >
                   Back to Home
                 </Button>
               </Link>
@@ -131,7 +137,7 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-white">
       <Navigation />
-      
+
       <main className="max-w-2xl mx-auto p-2 md:p-4 pt-20 md:pt-32">
         {/* Header */}
         <div className="text-center mb-6 md:mb-8">
@@ -148,7 +154,8 @@ export default function Contact() {
           </div>
 
           <p className="text-koffee-text-gray text-sm md:text-lg px-2">
-            We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+            We'd love to hear from you. Send us a message and we'll respond as
+            soon as possible.
           </p>
         </div>
 
@@ -157,7 +164,10 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
             {/* Name Field */}
             <div>
-              <label htmlFor="name" className="block text-xs md:text-sm font-semibold text-koffee-dark-blue mb-2">
+              <label
+                htmlFor="name"
+                className="block text-xs md:text-sm font-semibold text-koffee-dark-blue mb-2"
+              >
                 Full Name
               </label>
               <div className="relative">
@@ -170,20 +180,25 @@ export default function Contact() {
                   onChange={handleInputChange}
                   className={`w-full pl-10 md:pl-12 pr-4 py-2 md:py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-colors text-sm md:text-base ${
                     errors.name
-                      ? 'border-red-300 focus:ring-red-200'
-                      : 'border-gray-200 focus:ring-koffee-purple/20 focus:border-koffee-purple'
+                      ? "border-red-300 focus:ring-red-200"
+                      : "border-gray-200 focus:ring-koffee-purple/20 focus:border-koffee-purple"
                   }`}
                   placeholder="Enter your full name"
                 />
               </div>
               {errors.name && (
-                <p className="mt-1 text-xs md:text-sm text-red-600">{errors.name}</p>
+                <p className="mt-1 text-xs md:text-sm text-red-600">
+                  {errors.name}
+                </p>
               )}
             </div>
 
             {/* Email Field */}
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-koffee-dark-blue mb-2">
+              <label
+                htmlFor="email"
+                className="block text-sm font-semibold text-koffee-dark-blue mb-2"
+              >
                 Email Address
               </label>
               <div className="relative">
@@ -195,9 +210,9 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleInputChange}
                   className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-colors ${
-                    errors.email 
-                      ? 'border-red-300 focus:ring-red-200' 
-                      : 'border-gray-200 focus:ring-koffee-purple/20 focus:border-koffee-purple'
+                    errors.email
+                      ? "border-red-300 focus:ring-red-200"
+                      : "border-gray-200 focus:ring-koffee-purple/20 focus:border-koffee-purple"
                   }`}
                   placeholder="Enter your email address"
                 />
@@ -209,7 +224,10 @@ export default function Contact() {
 
             {/* Message Field */}
             <div>
-              <label htmlFor="message" className="block text-sm font-semibold text-koffee-dark-blue mb-2">
+              <label
+                htmlFor="message"
+                className="block text-sm font-semibold text-koffee-dark-blue mb-2"
+              >
                 Message
               </label>
               <div className="relative">
@@ -221,9 +239,9 @@ export default function Contact() {
                   onChange={handleInputChange}
                   rows={6}
                   className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-colors resize-none ${
-                    errors.message 
-                      ? 'border-red-300 focus:ring-red-200' 
-                      : 'border-gray-200 focus:ring-koffee-purple/20 focus:border-koffee-purple'
+                    errors.message
+                      ? "border-red-300 focus:ring-red-200"
+                      : "border-gray-200 focus:ring-koffee-purple/20 focus:border-koffee-purple"
                   }`}
                   placeholder="Tell us what's on your mind..."
                 />

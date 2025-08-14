@@ -1,6 +1,12 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Product } from '@shared/products';
-import { toast } from '@/hooks/use-toast';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
+import { Product } from "@shared/products";
+import { toast } from "@/hooks/use-toast";
 
 interface CartItem {
   product: Product;
@@ -24,14 +30,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // Load cart from localStorage on mount
   useEffect(() => {
-    const savedCart = localStorage.getItem('koffee-cart');
+    const savedCart = localStorage.getItem("koffee-cart");
     if (savedCart) {
       try {
         const parsed = JSON.parse(savedCart);
         setCartItem(parsed);
       } catch (error) {
-        console.error('Error loading cart from localStorage:', error);
-        localStorage.removeItem('koffee-cart');
+        console.error("Error loading cart from localStorage:", error);
+        localStorage.removeItem("koffee-cart");
       }
     }
   }, []);
@@ -39,9 +45,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Save cart to localStorage whenever it changes
   useEffect(() => {
     if (cartItem) {
-      localStorage.setItem('koffee-cart', JSON.stringify(cartItem));
+      localStorage.setItem("koffee-cart", JSON.stringify(cartItem));
     } else {
-      localStorage.removeItem('koffee-cart');
+      localStorage.removeItem("koffee-cart");
     }
   }, [cartItem]);
 
@@ -72,14 +78,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       // Since limit is 1, replace any existing item
       setCartItem({
         product,
-        quantity: 1
+        quantity: 1,
       });
     } catch (error) {
-      console.error('Error adding to cart:', error);
+      console.error("Error adding to cart:", error);
       // Fallback: still add to cart but without toast
       setCartItem({
         product,
-        quantity: 1
+        quantity: 1,
       });
     }
   };
@@ -98,7 +104,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         removeFromCart,
         isCartOpen,
         setIsCartOpen,
-        cartCount
+        cartCount,
       }}
     >
       {children}
@@ -109,7 +115,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 export function useCart() {
   const context = useContext(CartContext);
   if (context === undefined) {
-    throw new Error('useCart must be used within a CartProvider');
+    throw new Error("useCart must be used within a CartProvider");
   }
   return context;
 }

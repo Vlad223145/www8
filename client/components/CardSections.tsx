@@ -56,9 +56,15 @@ export default function CardSections() {
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120px] md:w-[207px] h-[120px] md:h-[207px] bg-white rounded-full flex items-center justify-center">
             <div className="relative w-[100px] md:w-[175px] h-[100px] md:h-[175px]">
               {/* Circular text path */}
-              <svg className="absolute inset-0 w-full h-full rotate-[131deg]" viewBox="0 0 175 175">
+              <svg
+                className="absolute inset-0 w-full h-full rotate-[131deg]"
+                viewBox="0 0 175 175"
+              >
                 <defs>
-                  <path id="circle" d="M 87.5, 87.5 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" />
+                  <path
+                    id="circle"
+                    d="M 87.5, 87.5 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"
+                  />
                 </defs>
                 <text className="fill-koffee-brown text-[10px] md:text-[17.5px] font-archivo">
                   <textPath href="#circle" startOffset="0%">
@@ -69,13 +75,26 @@ export default function CardSections() {
 
               {/* Heart icon in center */}
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                <svg className="w-[18px] md:w-[33px] h-[16px] md:h-[29px]" viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  className="w-[18px] md:w-[33px] h-[16px] md:h-[29px]"
+                  viewBox="0 0 34 30"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <g clipPath="url(#clip0_1_3908)">
-                    <path d="M33.3281 10.238C33.3281 20.238 18.501 28.3323 17.8696 28.6666C17.7031 28.7561 17.5171 28.803 17.3281 28.803C17.1392 28.803 16.9531 28.7561 16.7867 28.6666C16.1553 28.3323 1.32812 20.238 1.32812 10.238C1.33077 7.88975 2.26478 5.63844 3.92525 3.97798C5.58571 2.31752 7.83702 1.38351 10.1853 1.38086C13.1353 1.38086 15.7181 2.64943 17.3281 4.79372C18.9381 2.64943 21.521 1.38086 24.471 1.38086C26.8193 1.38351 29.0706 2.31752 30.731 3.97798C32.3915 5.63844 33.255 7.88975 33.3281 10.238Z" fill="#80604A"/>
+                    <path
+                      d="M33.3281 10.238C33.3281 20.238 18.501 28.3323 17.8696 28.6666C17.7031 28.7561 17.5171 28.803 17.3281 28.803C17.1392 28.803 16.9531 28.7561 16.7867 28.6666C16.1553 28.3323 1.32812 20.238 1.32812 10.238C1.33077 7.88975 2.26478 5.63844 3.92525 3.97798C5.58571 2.31752 7.83702 1.38351 10.1853 1.38086C13.1353 1.38086 15.7181 2.64943 17.3281 4.79372C18.9381 2.64943 21.521 1.38086 24.471 1.38086C26.8193 1.38351 29.0706 2.31752 30.731 3.97798C32.3915 5.63844 33.255 7.88975 33.3281 10.238Z"
+                      fill="#80604A"
+                    />
                   </g>
                   <defs>
                     <clipPath id="clip0_1_3908">
-                      <rect width="33" height="29" fill="white" transform="translate(0.72998 0.5)"/>
+                      <rect
+                        width="33"
+                        height="29"
+                        fill="white"
+                        transform="translate(0.72998 0.5)"
+                      />
                     </clipPath>
                   </defs>
                 </svg>
@@ -91,21 +110,51 @@ export default function CardSections() {
             {/* First ticker row */}
             <div className="flex items-center gap-2 md:gap-4 animate-scroll">
               <div className="bg-koffee-magenta px-2 md:px-4 py-2 md:py-3 rounded-full flex items-center gap-2 md:gap-4 whitespace-nowrap">
-                <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">NEW MENU</span>
-                <svg className="w-[16px] md:w-[31px] h-[16px] md:h-[31px]" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12.5185 9.39898L18.7118 15.0008L24.5119 8.99236L22.7572 17.1572L30.861 19.1756L22.9117 21.738L25.2154 29.7648L19.0221 24.163L13.222 30.1714L14.9768 22.0066L6.87297 19.9882L14.8222 17.4258L12.5185 9.39898Z" fill="#7322FF"/>
+                <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
+                  NEW MENU
+                </span>
+                <svg
+                  className="w-[16px] md:w-[31px] h-[16px] md:h-[31px]"
+                  viewBox="0 0 39 39"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12.5185 9.39898L18.7118 15.0008L24.5119 8.99236L22.7572 17.1572L30.861 19.1756L22.9117 21.738L25.2154 29.7648L19.0221 24.163L13.222 30.1714L14.9768 22.0066L6.87297 19.9882L14.8222 17.4258L12.5185 9.39898Z"
+                    fill="#7322FF"
+                  />
                 </svg>
               </div>
               <div className="bg-koffee-magenta px-2 md:px-4 py-2 md:py-3 rounded-full flex items-center gap-2 md:gap-4 whitespace-nowrap">
-                <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">NEW MENU</span>
-                <svg className="w-[16px] md:w-[31px] h-[16px] md:h-[31px]" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12.5185 9.39898L18.7118 15.0008L24.5119 8.99236L22.7572 17.1572L30.861 19.1756L22.9117 21.738L25.2154 29.7648L19.0221 24.163L13.222 30.1714L14.9768 22.0066L6.87297 19.9882L14.8222 17.4258L12.5185 9.39898Z" fill="#7322FF"/>
+                <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
+                  NEW MENU
+                </span>
+                <svg
+                  className="w-[16px] md:w-[31px] h-[16px] md:h-[31px]"
+                  viewBox="0 0 39 39"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12.5185 9.39898L18.7118 15.0008L24.5119 8.99236L22.7572 17.1572L30.861 19.1756L22.9117 21.738L25.2154 29.7648L19.0221 24.163L13.222 30.1714L14.9768 22.0066L6.87297 19.9882L14.8222 17.4258L12.5185 9.39898Z"
+                    fill="#7322FF"
+                  />
                 </svg>
               </div>
               <div className="bg-koffee-magenta px-2 md:px-4 py-2 md:py-3 rounded-full flex items-center gap-2 md:gap-4 whitespace-nowrap">
-                <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">NEW MENU</span>
-                <svg className="w-[16px] md:w-[31px] h-[16px] md:h-[31px]" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12.5185 9.39898L18.7118 15.0008L24.5119 8.99236L22.7572 17.1572L30.861 19.1756L22.9117 21.738L25.2154 29.7648L19.0221 24.163L13.222 30.1714L14.9768 22.0066L6.87297 19.9882L14.8222 17.4258L12.5185 9.39898Z" fill="#7322FF"/>
+                <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
+                  NEW MENU
+                </span>
+                <svg
+                  className="w-[16px] md:w-[31px] h-[16px] md:h-[31px]"
+                  viewBox="0 0 39 39"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12.5185 9.39898L18.7118 15.0008L24.5119 8.99236L22.7572 17.1572L30.861 19.1756L22.9117 21.738L25.2154 29.7648L19.0221 24.163L13.222 30.1714L14.9768 22.0066L6.87297 19.9882L14.8222 17.4258L12.5185 9.39898Z"
+                    fill="#7322FF"
+                  />
                 </svg>
               </div>
             </div>
@@ -113,19 +162,29 @@ export default function CardSections() {
             {/* Second ticker row with different items */}
             <div className="flex items-center gap-2 md:gap-4 animate-scroll-reverse">
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
-                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">Frappe Lane</span>
+                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
+                  Frappe Lane
+                </span>
               </div>
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
-                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">Mori Salad</span>
+                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
+                  Mori Salad
+                </span>
               </div>
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
-                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">Irish Vibes</span>
+                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
+                  Irish Vibes
+                </span>
               </div>
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
-                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">Lane Soup</span>
+                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
+                  Lane Soup
+                </span>
               </div>
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
-                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">Choco Wave</span>
+                <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
+                  Choco Wave
+                </span>
               </div>
             </div>
           </div>
