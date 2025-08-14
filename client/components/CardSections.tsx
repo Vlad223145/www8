@@ -1,41 +1,42 @@
 export default function CardSections() {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3 md:gap-4">
       {/* First Row */}
-      <div className="flex gap-4">
+      <div className="flex flex-col md:flex-row gap-3 md:gap-4">
         {/* Munch! Card */}
-        <div className="flex-1 relative h-[500px] rounded-3xl overflow-hidden">
+        <div className="flex-1 relative h-[250px] md:h-[500px] rounded-3xl overflow-hidden">
           <img
             src="https://api.builder.io/api/v1/image/assets/TEMP/e75b64b40c0f1f84ca37aed8b56c397a00c8e162?width=3994"
             alt="Munch background"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 flex items-center justify-center">
-            <h2 className="text-white font-archivo text-[76px] font-bold leading-[72px] tracking-[-3.04px]">
+            <h2 className="text-white font-archivo text-[36px] md:text-[76px] font-bold leading-[40px] md:leading-[72px] tracking-[-1.5px] md:tracking-[-3.04px]">
               Munch!
             </h2>
           </div>
         </div>
 
         {/* The one® is back Card */}
-        <div className="w-[500px] h-[500px] bg-koffee-green rounded-3xl flex flex-col items-center pt-16 relative">
-          <div className="text-center mb-8 px-8">
-            <h3 className="text-koffee-dark-blue font-inter text-[34px] font-bold leading-[40px] tracking-[-1.02px] mb-2">
+        <div className="w-full md:w-[500px] h-[300px] md:h-[500px] bg-koffee-green rounded-3xl flex flex-col items-center pt-8 md:pt-16 relative">
+          <div className="text-center mb-4 md:mb-8 px-4 md:px-8">
+            <h3 className="text-koffee-dark-blue font-inter text-[20px] md:text-[34px] font-bold leading-[24px] md:leading-[40px] tracking-[-0.5px] md:tracking-[-1.02px] mb-2">
               The one® is back
             </h3>
-            <p className="text-koffee-dark-blue font-inter text-base font-normal leading-6 opacity-70">
+            <p className="text-koffee-dark-blue font-inter text-xs md:text-base font-normal leading-4 md:leading-6 opacity-70">
               Selected from the best coffee-growing
-              <br />
+              <br className="hidden md:block" />
+              <span className="md:hidden"> </span>
               regions around the world
             </p>
           </div>
-          
+
           {/* Coffee Package Image */}
           <div className="flex-1 flex items-center justify-center">
             <img
               src="https://api.builder.io/api/v1/image/assets/TEMP/0702951b8b7eba963dbfd652966eb47c5dbac977?width=1000"
               alt="Coffee package"
-              className="w-full max-w-[340px] h-auto object-contain"
+              className="w-full max-w-[180px] md:max-w-[340px] h-auto object-contain"
             />
           </div>
         </div>
