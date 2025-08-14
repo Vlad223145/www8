@@ -237,17 +237,17 @@ export default function Contact() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-koffee-purple hover:bg-koffee-purple/90 text-white py-4 text-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-koffee-purple hover:bg-koffee-purple/90 text-white py-3 md:py-4 text-base md:text-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <span className="flex items-center justify-center gap-2">
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  Sending...
+                  <div className="w-4 md:w-5 h-4 md:h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <span className="text-sm md:text-base">Sending...</span>
                 </span>
               ) : (
                 <span className="flex items-center justify-center gap-2">
-                  <Send className="w-5 h-5" />
-                  Send Message
+                  <Send className="w-4 md:w-5 h-4 md:h-5" />
+                  <span className="text-sm md:text-base">Send Message</span>
                 </span>
               )}
             </Button>
