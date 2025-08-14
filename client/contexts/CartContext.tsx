@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Product } from '@shared/products';
+import { toast } from '@/hooks/use-toast';
 
 interface CartItem {
   product: Product;
