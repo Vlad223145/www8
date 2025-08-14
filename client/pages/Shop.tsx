@@ -12,10 +12,12 @@ export default function Shop() {
 
   const handleIntersection = useCallback((entries: IntersectionObserverEntry[]) => {
     entries.forEach((entry, index) => {
-      if (entry.isIntersecting && !entry.target.getAttribute('data-animated')) {
+      if (entry.isIntersecting && entry.target instanceof HTMLElement && !entry.target.getAttribute('data-animated')) {
         setTimeout(() => {
-          entry.target.classList.add("animate-in");
-          entry.target.setAttribute('data-animated', 'true');
+          if (entry.target instanceof HTMLElement) {
+            entry.target.classList.add("animate-in");
+            entry.target.setAttribute('data-animated', 'true');
+          }
         }, index * 100);
       }
     });
@@ -28,24 +30,50 @@ export default function Shop() {
 
   useEffect(() => {
     // Prevent auto-scroll
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
-
-    // Observe hero section
-    if (heroRef.current && !heroRef.current.getAttribute('data-animated')) {
-      observer.observe(heroRef.current);
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      console.warn('Scroll error:', error);
     }
 
-    // Observe product cards
-    const productCards = gridRef.current?.querySelectorAll('.product-card');
-    productCards?.forEach((card) => {
-      if (!card.getAttribute('data-animated')) {
-        observer.observe(card);
-      }
-    });
+    let observer: IntersectionObserver | null = null;
+    const elementsToObserve: Element[] = [];
 
-    return () => observer.disconnect();
+    try {
+      observer = new IntersectionObserver(handleIntersection, observerOptions);
+
+      // Observe hero section
+      if (heroRef.current && heroRef.current instanceof HTMLElement && !heroRef.current.getAttribute('data-animated')) {
+        observer.observe(heroRef.current);
+        elementsToObserve.push(heroRef.current);
+      }
+
+      // Observe product cards
+      const productCards = gridRef.current?.querySelectorAll('.product-card');
+      productCards?.forEach((card) => {
+        if (card instanceof HTMLElement && !card.getAttribute('data-animated')) {
+          observer!.observe(card);
+          elementsToObserve.push(card);
+        }
+      });
+    } catch (error) {
+      console.warn('IntersectionObserver failed to initialize:', error);
+    }
+
+    return () => {
+      if (observer) {
+        try {
+          elementsToObserve.forEach((el) => {
+            if (el && observer) {
+              observer.unobserve(el);
+            }
+          });
+          observer.disconnect();
+        } catch (error) {
+          console.warn('Error cleaning up IntersectionObserver:', error);
+        }
+      }
+    };
   }, [handleIntersection, observerOptions]);
 
   return (
