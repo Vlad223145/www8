@@ -146,18 +146,18 @@ export default function ProductDetail() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between">
-                <div className="text-2xl font-bold text-koffee-green bg-koffee-green/10 px-6 py-3 rounded-full">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div className="text-lg md:text-2xl font-bold text-koffee-green bg-koffee-green/10 px-4 md:px-6 py-2 md:py-3 rounded-full">
                   Free Sample
                 </div>
-                <div className="flex gap-3">
+                <div className="flex gap-3 w-full md:w-auto">
                   {isInCart ? (
                     <Button
                       size="lg"
                       onClick={() => setIsCartOpen(true)}
-                      className="bg-koffee-green hover:bg-koffee-green/90 text-koffee-dark-blue px-8 py-6 text-lg"
+                      className="bg-koffee-green hover:bg-koffee-green/90 text-koffee-dark-blue px-6 md:px-8 py-4 md:py-6 text-base md:text-lg w-full md:w-auto"
                     >
-                      <Check className="w-5 h-5 mr-2" />
+                      <Check className="w-4 md:w-5 h-4 md:h-5 mr-2" />
                       In Cart
                     </Button>
                   ) : (
@@ -168,9 +168,9 @@ export default function ProductDetail() {
                         setJustAdded(true);
                         setTimeout(() => setJustAdded(false), 2000);
                       }}
-                      className="bg-koffee-purple hover:bg-koffee-purple/90 text-white px-8 py-6 text-lg"
+                      className="bg-koffee-purple hover:bg-koffee-purple/90 text-white px-6 md:px-8 py-4 md:py-6 text-base md:text-lg w-full md:w-auto"
                     >
-                      <ShoppingCart className="w-5 h-5 mr-2" />
+                      <ShoppingCart className="w-4 md:w-5 h-4 md:h-5 mr-2" />
                       {justAdded ? 'Added!' : 'Get Free Sample'}
                     </Button>
                   )}
