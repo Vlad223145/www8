@@ -114,19 +114,15 @@ export default function Shop() {
                     />
                   </div>
                   <div className="p-6">
-                    <div className="flex justify-between items-start mb-2">
-                      <div className="flex-1">
-                        <h3 className="text-koffee-dark-blue font-inter text-base font-bold leading-6 mb-1">
-                          {product.name}
-                        </h3>
-                        <p className="text-koffee-text-gray text-sm font-normal leading-6 mb-3">
-                          {product.description}
-                        </p>
-                      </div>
-                      <div className="bg-koffee-gray rounded-full px-3 py-3 flex items-center ml-4">
-                        <span className="text-koffee-dark-blue text-sm font-semibold leading-6">
-                          {product.price}
-                        </span>
+                    <div className="mb-2">
+                      <h3 className="text-koffee-dark-blue font-inter text-base font-bold leading-6 mb-1">
+                        {product.name}
+                      </h3>
+                      <p className="text-koffee-text-gray text-sm font-normal leading-6 mb-3">
+                        {product.description}
+                      </p>
+                      <div className="bg-koffee-green/20 text-koffee-dark-blue px-3 py-1 rounded-full inline-block">
+                        <span className="text-sm font-semibold">Free Sample</span>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-1">
