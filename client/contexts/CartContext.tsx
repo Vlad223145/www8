@@ -51,12 +51,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (cartItem && cartItem.product.id !== product.id) {
         toast({
           title: "Item Replaced",
-          description: `${cartItem.product.name} was replaced with ${product.name}`,
-          duration: 3000,
+          description: `You already have 1 free product. ${cartItem.product.name} was replaced with ${product.name}`,
+          duration: 4000,
         });
+      } else if (cartItem && cartItem.product.id === product.id) {
+        toast({
+          title: "Already Added",
+          description: `${product.name} is already in your cart`,
+          duration: 2000,
+        });
+        return; // Don't add duplicate
       } else if (!cartItem) {
         toast({
-          title: "Added to Cart",
+          title: "Free Sample Added",
           description: `${product.name} added to your cart`,
           duration: 2000,
         });
