@@ -8,10 +8,12 @@ export default function ProductGrid() {
 
   const handleIntersection = useCallback((entries: IntersectionObserverEntry[]) => {
     entries.forEach((entry, index) => {
-      if (entry.isIntersecting && !entry.target.getAttribute('data-animated')) {
+      if (entry.isIntersecting && entry.target instanceof HTMLElement && !entry.target.getAttribute('data-animated')) {
         setTimeout(() => {
-          entry.target.classList.add("animate-in");
-          entry.target.setAttribute('data-animated', 'true');
+          if (entry.target instanceof HTMLElement) {
+            entry.target.classList.add("animate-in");
+            entry.target.setAttribute('data-animated', 'true');
+          }
         }, index * 50);
       }
     });
@@ -23,16 +25,37 @@ export default function ProductGrid() {
   }), []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
+    let observer: IntersectionObserver | null = null;
+    const elementsToObserve: Element[] = [];
 
-    const productCards = gridRef.current?.querySelectorAll('.product-card');
-    productCards?.forEach((card) => {
-      if (!card.getAttribute('data-animated')) {
-        observer.observe(card);
+    try {
+      observer = new IntersectionObserver(handleIntersection, observerOptions);
+
+      const productCards = gridRef.current?.querySelectorAll('.product-card');
+      productCards?.forEach((card) => {
+        if (card instanceof HTMLElement && !card.getAttribute('data-animated')) {
+          observer!.observe(card);
+          elementsToObserve.push(card);
+        }
+      });
+    } catch (error) {
+      console.warn('IntersectionObserver failed to initialize:', error);
+    }
+
+    return () => {
+      if (observer) {
+        try {
+          elementsToObserve.forEach((el) => {
+            if (el && observer) {
+              observer.unobserve(el);
+            }
+          });
+          observer.disconnect();
+        } catch (error) {
+          console.warn('Error cleaning up IntersectionObserver:', error);
+        }
       }
-    });
-
-    return () => observer.disconnect();
+    };
   }, [handleIntersection, observerOptions]);
 
   return (
