@@ -330,14 +330,14 @@ export default function ProductDetail() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-koffee-dark-blue py-16">
-        <div className="container mx-auto px-4 text-center">
-          <h3 className="text-3xl font-bold text-white mb-4">Ready to Experience {product.name}?</h3>
-          <p className="text-koffee-gray mb-8 max-w-2xl mx-auto">
-            Join thousands of coffee lovers who have made {product.name} their daily ritual. 
+      <section className="bg-koffee-dark-blue py-8 md:py-16">
+        <div className="container mx-auto px-2 md:px-4 text-center">
+          <h3 className="text-2xl md:text-3xl font-bold text-white mb-3 md:mb-4">Ready to Experience {product.name}?</h3>
+          <p className="text-sm md:text-base text-koffee-gray mb-6 md:mb-8 max-w-2xl mx-auto px-4">
+            Join thousands of coffee lovers who have made {product.name} their daily ritual.
             Order now and taste the difference quality makes.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center px-4">
             {isInCart ? (
               <Button
                 size="lg"
