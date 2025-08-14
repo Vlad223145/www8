@@ -80,7 +80,7 @@ export default function ProductGrid() {
           </div>
         </div>
         
-        <h2 className="text-koffee-dark-blue font-inter text-[56px] font-bold leading-[60px] tracking-[-2.24px] max-w-[545px] mx-auto">
+        <h2 className="text-koffee-dark-blue font-inter text-[28px] md:text-[56px] font-bold leading-[32px] md:leading-[60px] tracking-[-1px] md:tracking-[-2.24px] max-w-[300px] md:max-w-[545px] mx-auto">
           Roasted goodness to your doorstep!
         </h2>
       </div>
