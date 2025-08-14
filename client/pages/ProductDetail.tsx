@@ -22,12 +22,11 @@ export default function ProductDetail() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [productId]);
 
-  // Optimized intersection observer
+  // Optimized intersection observer with proper cleanup
   const handleIntersection = useCallback((entries: IntersectionObserverEntry[]) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting && entry.target instanceof HTMLElement) {
         entry.target.classList.add("animate-in");
-        // Unobserve after animation to improve performance
         entry.target.setAttribute('data-animated', 'true');
       }
     });
@@ -39,19 +38,38 @@ export default function ProductDetail() {
   }), []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
+    let observer: IntersectionObserver | null = null;
+    const elementsToObserve: Element[] = [];
 
-    const elements = [heroRef.current, detailsRef.current, storyRef.current].filter(Boolean);
-    elements.forEach((el) => {
-      if (el && !el.getAttribute('data-animated')) {
-        observer.observe(el);
-      }
-    });
+    try {
+      observer = new IntersectionObserver(handleIntersection, observerOptions);
+
+      const elements = [heroRef.current, detailsRef.current, storyRef.current];
+      elements.forEach((el) => {
+        if (el && el instanceof HTMLElement && !el.getAttribute('data-animated')) {
+          observer!.observe(el);
+          elementsToObserve.push(el);
+        }
+      });
+    } catch (error) {
+      console.warn('IntersectionObserver failed to initialize:', error);
+    }
 
     return () => {
-      observer.disconnect();
+      if (observer) {
+        try {
+          elementsToObserve.forEach((el) => {
+            if (el && observer) {
+              observer.unobserve(el);
+            }
+          });
+          observer.disconnect();
+        } catch (error) {
+          console.warn('Error cleaning up IntersectionObserver:', error);
+        }
+      }
     };
-  }, [handleIntersection, observerOptions]);
+  }, [handleIntersection, observerOptions, productId]);
 
   if (!product) {
     return (
