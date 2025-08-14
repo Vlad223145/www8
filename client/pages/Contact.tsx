@@ -157,27 +157,27 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
             {/* Name Field */}
             <div>
-              <label htmlFor="name" className="block text-sm font-semibold text-koffee-dark-blue mb-2">
+              <label htmlFor="name" className="block text-xs md:text-sm font-semibold text-koffee-dark-blue mb-2">
                 Full Name
               </label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-koffee-text-gray" />
+                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 md:w-5 h-4 md:h-5 text-koffee-text-gray" />
                 <input
                   type="text"
                   id="name"
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  className={`w-full pl-12 pr-4 py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-colors ${
-                    errors.name 
-                      ? 'border-red-300 focus:ring-red-200' 
+                  className={`w-full pl-10 md:pl-12 pr-4 py-2 md:py-3 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-colors text-sm md:text-base ${
+                    errors.name
+                      ? 'border-red-300 focus:ring-red-200'
                       : 'border-gray-200 focus:ring-koffee-purple/20 focus:border-koffee-purple'
                   }`}
                   placeholder="Enter your full name"
                 />
               </div>
               {errors.name && (
-                <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+                <p className="mt-1 text-xs md:text-sm text-red-600">{errors.name}</p>
               )}
             </div>
 
