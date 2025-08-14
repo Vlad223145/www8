@@ -1,10 +1,21 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useCart } from '@/contexts/CartContext';
 import { Button } from '@/components/ui/button';
 import { X, ShoppingCart, Trash2 } from 'lucide-react';
 
 export default function Cart() {
   const { cartItem, removeFromCart, isCartOpen, setIsCartOpen } = useCart();
+
+  // Prevent body scroll when cart is open
+  useEffect(() => {
+    if (isCartOpen) {
+      const originalStyle = window.getComputedStyle(document.body).overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalStyle;
+      };
+    }
+  }, [isCartOpen]);
 
   if (!isCartOpen) return null;
 
