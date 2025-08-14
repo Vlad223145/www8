@@ -35,6 +35,7 @@ const App = () => (
                   <Route path="*" element={<NotFound />} />
                 </Routes>
                 <Cart />
+                <FloatingCart />
               </ErrorBoundary>
             </BrowserRouter>
           </CartProvider>
