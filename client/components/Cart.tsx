@@ -120,10 +120,10 @@ export default function Cart() {
               {/* Cart Limit Notice */}
               <div className="bg-koffee-orange/10 border border-koffee-orange/20 rounded-xl p-4">
                 <p className="text-sm text-koffee-orange font-medium">
-                  🛍️ Cart limit: 1 item maximum
+                  Free Sample Limit: 1 item maximum
                 </p>
                 <p className="text-xs text-koffee-text-gray mt-1">
-                  Adding a new item will replace the current one.
+                  You already have 1 free product. Adding a new item will replace the current one.
                 </p>
               </div>
             </div>
