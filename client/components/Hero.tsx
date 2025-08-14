@@ -37,39 +37,39 @@ export default function Hero() {
         </div>
 
         {/* KOFFEE text - first row */}
-        <div className="absolute left-[97px] top-[81px] flex items-center z-30">
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px]">
+        <div className="absolute left-[5%] md:left-[97px] top-[30px] md:top-[81px] flex items-center z-30">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px]">
             K
           </span>
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] ml-[32px]">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px] ml-[8px] md:ml-[32px]">
             O
           </span>
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] ml-[25px]">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px] ml-[6px] md:ml-[25px]">
             F
           </span>
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] ml-[4px]">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px] ml-[2px] md:ml-[4px]">
             F
           </span>
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] ml-[3px]">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px] ml-[2px] md:ml-[3px]">
             E
           </span>
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] ml-[3px]">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px] ml-[2px] md:ml-[3px]">
             E
           </span>
         </div>
 
         {/* LANE text - second row */}
-        <div className="absolute left-[178px] top-[228px] flex items-center z-30">
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px]">
+        <div className="absolute left-[25%] md:left-[178px] top-[100px] md:top-[228px] flex items-center z-30">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px]">
             L
           </span>
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] ml-[6px]">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px] ml-[2px] md:ml-[6px]">
             A
           </span>
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] ml-[6px]">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px] ml-[2px] md:ml-[6px]">
             N
           </span>
-          <span className="text-white font-archivo text-[175px] font-semibold leading-[190px] tracking-[-7px] ml-[35px]">
+          <span className="text-white font-archivo text-[60px] md:text-[175px] font-semibold leading-[65px] md:leading-[190px] tracking-[-2px] md:tracking-[-7px] ml-[8px] md:ml-[35px]">
             E
           </span>
         </div>
