@@ -122,16 +122,16 @@ export default function ProductDetail() {
             </div>
 
             {/* Product Info */}
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-6">
               <div>
-                <h1 className="text-5xl lg:text-6xl font-bold text-koffee-dark-blue mb-4 font-archivo">
+                <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-koffee-dark-blue mb-3 md:mb-4 font-archivo">
                   {product.name}
                 </h1>
-                <p className="text-xl text-koffee-text-gray leading-relaxed mb-6">
+                <p className="text-base md:text-xl text-koffee-text-gray leading-relaxed mb-4 md:mb-6">
                   {product.fullDescription}
                 </p>
-                <div className="bg-white/50 rounded-2xl p-6 backdrop-blur-sm">
-                  <p className="text-koffee-text-gray leading-relaxed">
+                <div className="bg-white/50 rounded-2xl p-4 md:p-6 backdrop-blur-sm">
+                  <p className="text-sm md:text-base text-koffee-text-gray leading-relaxed">
                     {product.detailedDescription}
                   </p>
                 </div>
