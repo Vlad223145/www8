@@ -1,9 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ShoppingCart } from 'lucide-react';
-import { useCart } from '@/contexts/CartContext';
 
 export default function Navigation() {
-  const { cartCount, setIsCartOpen } = useCart();
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 p-10">
       <div className="max-w-[2560px] mx-auto">
