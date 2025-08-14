@@ -113,23 +113,23 @@ export default function Shop() {
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-6">
+                  <div className="p-4 md:p-6">
                     <div className="mb-2">
-                      <h3 className="text-koffee-dark-blue font-inter text-base font-bold leading-6 mb-1">
+                      <h3 className="text-koffee-dark-blue font-inter text-sm md:text-base font-bold leading-5 md:leading-6 mb-1">
                         {product.name}
                       </h3>
-                      <p className="text-koffee-text-gray text-sm font-normal leading-6 mb-3">
+                      <p className="text-koffee-text-gray text-xs md:text-sm font-normal leading-5 md:leading-6 mb-3">
                         {product.description}
                       </p>
-                      <div className="bg-koffee-green/20 text-koffee-dark-blue px-3 py-1 rounded-full inline-block">
-                        <span className="text-sm font-semibold">Free Sample</span>
+                      <div className="bg-koffee-green/20 text-koffee-dark-blue px-2 md:px-3 py-1 rounded-full inline-block">
+                        <span className="text-xs md:text-sm font-semibold">Free Sample</span>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {product.tastingNotes.slice(0, 2).map((note, noteIndex) => (
-                        <span 
+                        <span
                           key={noteIndex}
-                          className="text-xs bg-koffee-green/20 text-koffee-dark-blue px-2 py-1 rounded-full"
+                          className="text-[10px] md:text-xs bg-koffee-green/20 text-koffee-dark-blue px-2 py-1 rounded-full"
                         >
                           {note}
                         </span>
