@@ -6,6 +6,7 @@ import { X, ShoppingCart, Trash2 } from "lucide-react";
 
 export default function Cart() {
   const { cartItem, removeFromCart, isCartOpen, setIsCartOpen } = useCart();
+  const navigate = useNavigate();
 
   // Prevent body scroll when cart is open
   useEffect(() => {
