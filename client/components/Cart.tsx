@@ -119,6 +119,10 @@ export default function Cart() {
                   </span>
                 </div>
                 <Button
+                  onClick={() => {
+                    setIsCartOpen(false);
+                    navigate('/checkout');
+                  }}
                   className="w-full bg-koffee-green text-koffee-dark-blue hover:bg-koffee-green/90 font-semibold"
                   size="lg"
                 >
