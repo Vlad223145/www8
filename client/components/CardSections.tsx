@@ -10,18 +10,22 @@ export default function CardSections() {
             alt="Free coffee background"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-center px-4">
+          <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-center px-4">
             <h2 className="text-white font-archivo text-[28px] md:text-[64px] font-bold leading-[32px] md:leading-[68px] tracking-[-1px] md:tracking-[-2.5px] mb-2 md:mb-4">
               TRY OUR
             </h2>
             <h2 className="text-white font-archivo text-[28px] md:text-[64px] font-bold leading-[32px] md:leading-[68px] tracking-[-1px] md:tracking-[-2.5px] mb-2 md:mb-4">
               COFFEE
             </h2>
-            <div className="bg-koffee-green px-3 md:px-6 py-2 md:py-3 rounded-full">
+            <div className="bg-koffee-green px-3 md:px-6 py-2 md:py-3 rounded-full mb-3 md:mb-4">
               <span className="text-koffee-dark-blue font-inter text-[14px] md:text-[24px] font-bold">
                 100% FREE
               </span>
             </div>
+            <p className="text-white font-inter text-[10px] md:text-[16px] font-medium leading-3 md:leading-5 opacity-90 max-w-[250px] md:max-w-[400px]">
+              Experience premium coffee quality with zero commitment.
+              <span className="hidden md:inline"><br />No payment required • No strings attached</span>
+            </p>
           </div>
         </div>
 
@@ -39,11 +43,17 @@ export default function CardSections() {
                 ABSOLUTELY FREE
               </span>
             </div>
-            <p className="text-koffee-dark-blue font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-4 opacity-80">
+            <p className="text-koffee-dark-blue font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-4 opacity-80 mb-2">
               Premium coffee from the best
               <br className="hidden md:block" />
               <span className="md:hidden"> </span>
               regions • No hidden costs
+            </p>
+            <p className="text-koffee-dark-blue font-inter text-[9px] md:text-[12px] font-medium leading-3 md:leading-4 opacity-70">
+              Simply browse our selection, add to cart, and
+              <br className="hidden md:block" />
+              <span className="md:hidden"> </span>
+              complete your free order details
             </p>
           </div>
 
