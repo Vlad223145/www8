@@ -60,7 +60,7 @@ export default function CardSections() {
 
       {/* Second Row */}
       <div className="flex flex-col md:flex-row gap-3 md:gap-4 md:h-[500px]">
-        {/* Coffee Image with Circular Badge */}
+        {/* Coffee Benefits Card */}
         <div className="flex-1 relative h-[250px] md:h-full rounded-3xl overflow-hidden">
           <img
             src="https://api.builder.io/api/v1/image/assets/TEMP/6651fcdc6bb4ca1430abe7d5e06818bd2ef1ed03?width=2497"
@@ -68,9 +68,32 @@ export default function CardSections() {
             className="w-full h-full object-cover"
           />
 
+          {/* Benefits Text Overlay */}
+          <div className="absolute top-4 md:top-8 left-4 md:left-8 right-4 md:right-8">
+            <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-3 md:p-6">
+              <h3 className="text-koffee-dark-blue font-archivo text-[16px] md:text-[28px] font-bold leading-[18px] md:leading-[32px] tracking-[-0.5px] md:tracking-[-1px] mb-2 md:mb-3">
+                WHY CHOOSE US?
+              </h3>
+              <ul className="space-y-1 md:space-y-2">
+                <li className="text-koffee-dark-blue font-inter text-[10px] md:text-[14px] font-medium">
+                  ✓ Premium quality beans
+                </li>
+                <li className="text-koffee-dark-blue font-inter text-[10px] md:text-[14px] font-medium">
+                  ✓ Expert roasting process
+                </li>
+                <li className="text-koffee-dark-blue font-inter text-[10px] md:text-[14px] font-medium">
+                  ✓ Risk-free trial
+                </li>
+                <li className="text-koffee-dark-blue font-inter text-[10px] md:text-[14px] font-medium">
+                  ✓ No commitment required
+                </li>
+              </ul>
+            </div>
+          </div>
+
           {/* Circular Badge with text around border */}
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120px] md:w-[207px] h-[120px] md:h-[207px] bg-white rounded-full flex items-center justify-center">
-            <div className="relative w-[100px] md:w-[175px] h-[100px] md:h-[175px]">
+          <div className="absolute bottom-4 md:bottom-8 right-4 md:right-8 w-[80px] md:w-[140px] h-[80px] md:h-[140px] bg-white rounded-full flex items-center justify-center">
+            <div className="relative w-[70px] md:w-[120px] h-[70px] md:h-[120px]">
               {/* Circular text path */}
               <svg
                 className="absolute inset-0 w-full h-full rotate-[131deg]"
@@ -82,9 +105,9 @@ export default function CardSections() {
                     d="M 87.5, 87.5 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"
                   />
                 </defs>
-                <text className="fill-koffee-brown text-[10px] md:text-[17.5px] font-archivo">
+                <text className="fill-koffee-brown text-[8px] md:text-[12px] font-archivo">
                   <textPath href="#circle" startOffset="0%">
-                    OPEN • NY BRANCH • OPEN • NY BRANCH •
+                    TRY NOW • FREE SAMPLE • TRY NOW •
                   </textPath>
                 </text>
               </svg>
@@ -92,7 +115,7 @@ export default function CardSections() {
               {/* Heart icon in center */}
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
                 <svg
-                  className="w-[18px] md:w-[33px] h-[16px] md:h-[29px]"
+                  className="w-[14px] md:w-[24px] h-[12px] md:h-[20px]"
                   viewBox="0 0 34 30"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
