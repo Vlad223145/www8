@@ -25,17 +25,25 @@ export default function CardSections() {
           </div>
         </div>
 
-        {/* The one® is back Card */}
-        <div className="w-full md:w-[500px] h-[300px] md:h-[500px] bg-koffee-green rounded-3xl flex flex-col items-center pt-8 md:pt-16 relative">
-          <div className="text-center mb-4 md:mb-8 px-4 md:px-8">
-            <h3 className="text-koffee-dark-blue font-inter text-[20px] md:text-[34px] font-bold leading-[24px] md:leading-[40px] tracking-[-0.5px] md:tracking-[-1.02px] mb-2">
-              The one® is back
+        {/* Free Sample Offer Card */}
+        <div className="w-full md:w-[500px] h-[300px] md:h-[500px] bg-koffee-green rounded-3xl flex flex-col items-center pt-6 md:pt-12 relative">
+          <div className="text-center mb-4 md:mb-6 px-4 md:px-8">
+            <h3 className="text-koffee-dark-blue font-inter text-[18px] md:text-[28px] font-bold leading-[22px] md:leading-[32px] tracking-[-0.5px] md:tracking-[-1px] mb-2">
+              GET YOUR FIRST
             </h3>
-            <p className="text-koffee-dark-blue font-inter text-xs md:text-base font-normal leading-4 md:leading-6 opacity-70">
-              Selected from the best coffee-growing
+            <h3 className="text-koffee-dark-blue font-inter text-[18px] md:text-[28px] font-bold leading-[22px] md:leading-[32px] tracking-[-0.5px] md:tracking-[-1px] mb-3">
+              COFFEE PACKAGE
+            </h3>
+            <div className="bg-koffee-dark-blue px-4 py-2 rounded-full inline-block mb-2">
+              <span className="text-koffee-green font-inter text-[14px] md:text-[18px] font-bold">
+                ABSOLUTELY FREE
+              </span>
+            </div>
+            <p className="text-koffee-dark-blue font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-4 opacity-80">
+              Premium coffee from the best
               <br className="hidden md:block" />
               <span className="md:hidden"> </span>
-              regions around the world
+              regions • No hidden costs
             </p>
           </div>
 
@@ -43,8 +51,8 @@ export default function CardSections() {
           <div className="flex-1 flex items-center justify-center">
             <img
               src="https://api.builder.io/api/v1/image/assets/TEMP/0702951b8b7eba963dbfd652966eb47c5dbac977?width=1000"
-              alt="Coffee package"
-              className="w-full max-w-[180px] md:max-w-[340px] h-auto object-contain"
+              alt="Free coffee package"
+              className="w-full max-w-[140px] md:max-w-[280px] h-auto object-contain"
             />
           </div>
         </div>
