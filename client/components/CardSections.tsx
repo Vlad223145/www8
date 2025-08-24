@@ -142,15 +142,30 @@ export default function CardSections() {
           </div>
         </div>
 
-        {/* Purple Ticker Section */}
-        <div className="flex-1 h-[250px] md:h-full bg-koffee-purple rounded-3xl flex items-center justify-center overflow-hidden relative">
+        {/* Worldwide Delivery Card */}
+        <div className="flex-1 h-[250px] md:h-full bg-koffee-purple rounded-3xl flex flex-col items-center justify-center overflow-hidden relative p-4 md:p-8">
+          {/* Main Header */}
+          <div className="text-center mb-4 md:mb-6 z-10">
+            <h3 className="text-white font-archivo text-[20px] md:text-[36px] font-bold leading-[24px] md:leading-[40px] tracking-[-0.5px] md:tracking-[-1.5px] mb-2">
+              WORLDWIDE
+            </h3>
+            <h3 className="text-white font-archivo text-[20px] md:text-[36px] font-bold leading-[24px] md:leading-[40px] tracking-[-0.5px] md:tracking-[-1.5px] mb-3 md:mb-4">
+              DELIVERY
+            </h3>
+            <div className="bg-koffee-magenta px-4 py-2 rounded-full inline-block">
+              <span className="text-koffee-purple font-inter text-[12px] md:text-[16px] font-bold">
+                FREE SHIPPING
+              </span>
+            </div>
+          </div>
+
           {/* Animated ticker container - rotated */}
-          <div className="absolute -rotate-[16deg] w-[800px] md:w-[1500px] h-[120px] md:h-[200px] flex flex-col gap-2 md:gap-3">
+          <div className="absolute -rotate-[16deg] w-[800px] md:w-[1500px] h-[120px] md:h-[200px] flex flex-col gap-2 md:gap-3 opacity-30">
             {/* First ticker row */}
             <div className="flex items-center gap-2 md:gap-4 animate-scroll">
               <div className="bg-koffee-magenta px-2 md:px-4 py-2 md:py-3 rounded-full flex items-center gap-2 md:gap-4 whitespace-nowrap">
                 <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
-                  NEW MENU
+                  USA
                 </span>
                 <svg
                   className="w-[16px] md:w-[31px] h-[16px] md:h-[31px]"
@@ -166,7 +181,7 @@ export default function CardSections() {
               </div>
               <div className="bg-koffee-magenta px-2 md:px-4 py-2 md:py-3 rounded-full flex items-center gap-2 md:gap-4 whitespace-nowrap">
                 <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
-                  NEW MENU
+                  EUROPE
                 </span>
                 <svg
                   className="w-[16px] md:w-[31px] h-[16px] md:h-[31px]"
@@ -182,7 +197,7 @@ export default function CardSections() {
               </div>
               <div className="bg-koffee-magenta px-2 md:px-4 py-2 md:py-3 rounded-full flex items-center gap-2 md:gap-4 whitespace-nowrap">
                 <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
-                  NEW MENU
+                  ASIA
                 </span>
                 <svg
                   className="w-[16px] md:w-[31px] h-[16px] md:h-[31px]"
@@ -202,30 +217,37 @@ export default function CardSections() {
             <div className="flex items-center gap-2 md:gap-4 animate-scroll-reverse">
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
                 <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
-                  Frappe Lane
+                  CANADA
                 </span>
               </div>
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
                 <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
-                  Mori Salad
+                  AUSTRALIA
                 </span>
               </div>
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
                 <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
-                  Irish Vibes
+                  UK
                 </span>
               </div>
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
                 <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
-                  Lane Soup
+                  JAPAN
                 </span>
               </div>
               <div className="bg-koffee-blue border-2 border-koffee-magenta px-2 md:px-5 py-2 md:py-3 rounded-full">
                 <span className="text-koffee-magenta font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
-                  Choco Wave
+                  GLOBAL
                 </span>
               </div>
             </div>
+          </div>
+
+          {/* Bottom info */}
+          <div className="text-center z-10">
+            <p className="text-white font-inter text-[10px] md:text-[14px] font-medium opacity-90">
+              No matter where you are • We deliver everywhere
+            </p>
           </div>
         </div>
       </div>
