@@ -213,7 +213,7 @@ export default function CardSections() {
                   />
                 </svg>
               </div>
-              <div className="bg-koffee-magenta px-2 md:px-4 py-2 md:gap-4 whitespace-nowrap">
+              <div className="bg-koffee-magenta px-2 md:px-4 py-2 md:py-3 rounded-full flex items-center gap-2 md:gap-4 whitespace-nowrap">
                 <span className="text-koffee-purple font-inter text-sm md:text-2xl font-bold tracking-[-0.3px] md:tracking-[-0.72px]">
                   ASIA
                 </span>
