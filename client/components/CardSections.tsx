@@ -3,17 +3,25 @@ export default function CardSections() {
     <div className="flex flex-col gap-3 md:gap-4">
       {/* First Row */}
       <div className="flex flex-col md:flex-row gap-3 md:gap-4">
-        {/* Munch! Card */}
+        {/* Try Our Coffee Free Card */}
         <div className="flex-1 relative h-[250px] md:h-[500px] rounded-3xl overflow-hidden">
           <img
             src="https://api.builder.io/api/v1/image/assets/TEMP/e75b64b40c0f1f84ca37aed8b56c397a00c8e162?width=3994"
-            alt="Munch background"
+            alt="Free coffee background"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <h2 className="text-white font-archivo text-[36px] md:text-[76px] font-bold leading-[40px] md:leading-[72px] tracking-[-1.5px] md:tracking-[-3.04px]">
-              Munch!
+          <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-center px-4">
+            <h2 className="text-white font-archivo text-[28px] md:text-[64px] font-bold leading-[32px] md:leading-[68px] tracking-[-1px] md:tracking-[-2.5px] mb-2 md:mb-4">
+              TRY OUR
             </h2>
+            <h2 className="text-white font-archivo text-[28px] md:text-[64px] font-bold leading-[32px] md:leading-[68px] tracking-[-1px] md:tracking-[-2.5px] mb-2 md:mb-4">
+              COFFEE
+            </h2>
+            <div className="bg-koffee-green px-3 md:px-6 py-2 md:py-3 rounded-full">
+              <span className="text-koffee-dark-blue font-inter text-[14px] md:text-[24px] font-bold">
+                100% FREE
+              </span>
+            </div>
           </div>
         </div>
 
