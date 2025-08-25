@@ -547,7 +547,7 @@ export default function Checkout() {
                           style={{ margin: "-2px -3px -7px 0" }}
                         />
                         <img
-                          src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAzMiAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI0ZGNUYwMCIvPgo8cGF0aCBkPSJNMTYgMTMuNzJDMTQuOTIgMTMuNzIgMTQgMTIuODEgMTQgMTEuNzJDMTQgMTAuNjMgMTQuOTIgOS43MiAxNiA5LjcyQzE3LjA4IDkuNzIgMTggMTAuNjMgMTggMTEuNzJDMTggMTIuODEgMTcuMDggMTMuNzIgMTYgMTMuNzJaTTE0LjEyIDEyLjY0QzE0LjEyIDEzLjE0IDE0LjUyIDEzLjU0IDE1LjAyIDEzLjU0SDE2Ljk4QzE3LjQ4IDEzLjU0IDE3Ljg4IDEzLjE0IDE3Ljg4IDEyLjY0VjEwLjhDMTcuODggMTAuMyAxNy40OCA5LjkgMTYuOTggOS45SDE1LjAyQzE0LjUyIDkuOSAxNC4xMiAxMC4zIDE0LjEyIDEwLjhWMTIuNjRaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4="
+                          src="https://cdn.builder.io/api/v1/image/assets%2Faa57fa3495ed440bb8d5e43633a5eae3%2Fb06545ee54ef4728b9c82a7890201872"
                           alt="Mastercard"
                           className="w-6 h-4 bg-white border border-gray-100"
                           style={{ color: "rgb(40, 50, 79)" }}
