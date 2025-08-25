@@ -14,6 +14,7 @@ import Index from "./pages/Index";
 import Shop from "./pages/Shop";
 import ProductDetail from "./pages/ProductDetail";
 import Contact from "./pages/Contact";
+import FAQ from "./pages/FAQ";
 import Checkout from "./pages/Checkout";
 import NotFound from "./pages/NotFound";
 
