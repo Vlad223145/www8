@@ -54,6 +54,12 @@ export default function Navigation() {
             >
               Contact
             </Link>
+            <Link
+              to="/faq"
+              className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6"
+            >
+              FAQ
+            </Link>
           </div>
         </div>
       </div>
