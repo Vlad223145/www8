@@ -269,7 +269,7 @@ export default function Checkout() {
                       Quantity: 1
                     </span>
                     <span className="font-bold text-koffee-dark-blue">
-                      0.00
+                      <p>0.00$</p>
                     </span>
                   </div>
                 </div>
