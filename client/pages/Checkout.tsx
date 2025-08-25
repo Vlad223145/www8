@@ -278,7 +278,7 @@ export default function Checkout() {
               <div className="border-t mt-6 pt-6">
                 <div className="flex justify-between items-center text-lg font-bold">
                   <span className="text-koffee-dark-blue">Total</span>
-                  <span className="text-koffee-dark-blue">0.00</span>
+                  <span className="text-koffee-dark-blue"><p>0.00$</p></span>
                 </div>
                 <p className="text-sm text-koffee-green mt-2">
                   Free Sample - No charge
