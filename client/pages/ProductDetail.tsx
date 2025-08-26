@@ -174,6 +174,17 @@ export default function ProductDetail() {
                 </div>
               </div>
 
+              {/* Sample Limit Notice */}
+              <div className="bg-koffee-orange/10 border border-koffee-orange/20 rounded-2xl p-3 md:p-4">
+                <div className="flex items-center gap-2 text-koffee-orange">
+                  <span className="text-sm md:text-base">🎁</span>
+                  <div>
+                    <p className="text-sm md:text-base font-semibold">Free Sample Limit</p>
+                    <p className="text-xs md:text-sm opacity-90">1 sample per household • No payment required • Worldwide shipping</p>
+                  </div>
+                </div>
+              </div>
+
               <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="text-lg md:text-2xl font-bold text-koffee-green bg-koffee-green/10 px-4 md:px-6 py-2 md:py-3 rounded-full">
                   Free Sample
