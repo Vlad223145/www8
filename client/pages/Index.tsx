@@ -110,6 +110,16 @@ export default function Index() {
               </div>
             </div>
           </div>
+
+          {/* CTA Button */}
+          <div className="text-center mt-6 md:mt-8">
+            <a
+              href="/shop"
+              className="inline-block bg-koffee-green text-koffee-dark-blue font-archivo font-bold text-[14px] md:text-[18px] px-6 md:px-8 py-3 md:py-4 rounded-full hover:bg-koffee-green/90 transition-colors shadow-lg"
+            >
+              Browse Coffee & Get Free Sample
+            </a>
+          </div>
         </section>
 
         {/* FAQ Section */}
