@@ -294,48 +294,6 @@ export default function Shop() {
               View All Frequently Asked Questions
             </a>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            {/* FAQ 1 */}
-            <div className="bg-white/20 rounded-2xl p-4 md:p-6">
-              <h3 className="text-koffee-dark-blue font-archivo text-[14px] md:text-[18px] font-bold leading-[16px] md:leading-[22px] mb-2 md:mb-3">
-                Is it really free?
-              </h3>
-              <p className="text-koffee-dark-blue/90 font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-5">
-                Yes! There are no hidden fees, no shipping charges, and no payment information required. We cover all costs to let you try our coffee.
-              </p>
-            </div>
-
-            {/* FAQ 2 */}
-            <div className="bg-white/20 rounded-2xl p-4 md:p-6">
-              <h3 className="text-koffee-dark-blue font-archivo text-[14px] md:text-[18px] font-bold leading-[16px] md:leading-[22px] mb-2 md:mb-3">
-                Will I be automatically charged later?
-              </h3>
-              <p className="text-koffee-dark-blue/90 font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-5">
-                No. This is a one-time free sample with no automatic subscriptions, recurring charges, or future commitments of any kind.
-              </p>
-            </div>
-
-            {/* FAQ 3 */}
-            <div className="bg-white/20 rounded-2xl p-4 md:p-6">
-              <h3 className="text-koffee-dark-blue font-archivo text-[14px] md:text-[18px] font-bold leading-[16px] md:leading-[22px] mb-2 md:mb-3">
-                How long does shipping take?
-              </h3>
-              <p className="text-koffee-dark-blue/90 font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-5">
-                We ship worldwide within 7-14 business days. You'll receive tracking information once your sample is dispatched.
-              </p>
-            </div>
-
-            {/* FAQ 4 */}
-            <div className="bg-white/20 rounded-2xl p-4 md:p-6">
-              <h3 className="text-koffee-dark-blue font-archivo text-[14px] md:text-[18px] font-bold leading-[16px] md:leading-[22px] mb-2 md:mb-3">
-                Can I order multiple samples?
-              </h3>
-              <p className="text-koffee-dark-blue/90 font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-5">
-                Currently, we limit one free sample per household to ensure everyone gets a chance to try our premium coffee.
-              </p>
-            </div>
-          </div>
         </section>
 
         <Newsletter />
