@@ -122,61 +122,55 @@ export default function Index() {
           </div>
         </section>
 
-        {/* FAQ Section */}
+        {/* FAQ Preview Section */}
         <section className="bg-koffee-green rounded-3xl p-6 md:p-8">
           <div className="text-center mb-6 md:mb-8">
             <h2 className="text-koffee-dark-blue font-archivo text-[24px] md:text-[42px] font-bold leading-[28px] md:leading-[48px] tracking-[-0.8px] md:tracking-[-1.5px] mb-3 md:mb-4">
-              FREQUENTLY ASKED QUESTIONS
+              HAVE QUESTIONS?
             </h2>
+            <p className="text-koffee-dark-blue font-inter text-[12px] md:text-[16px] font-medium leading-4 md:leading-6 max-w-[600px] mx-auto mb-4 md:mb-6">
+              Get all your questions answered about our free coffee samples, shipping, and more.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            {/* FAQ 1 */}
-            <div className="bg-white/20 rounded-2xl p-4 md:p-6">
-              <h3 className="text-koffee-dark-blue font-archivo text-[14px] md:text-[18px] font-bold leading-[16px] md:leading-[22px] mb-2 md:mb-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
+            <div className="bg-white/20 rounded-2xl p-4 md:p-6 text-center">
+              <div className="text-koffee-dark-blue font-archivo text-[16px] md:text-[20px] font-bold mb-2">
                 Is it really free?
-              </h3>
-              <p className="text-koffee-dark-blue/90 font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-5">
-                Yes! There are no hidden fees, no shipping charges, and no payment information required. We cover all costs to let you try our coffee.
-              </p>
+              </div>
+              <div className="text-koffee-dark-blue/80 font-inter text-[10px] md:text-[12px] font-medium">
+                100% free with no hidden costs
+              </div>
             </div>
-
-            {/* FAQ 2 */}
-            <div className="bg-white/20 rounded-2xl p-4 md:p-6">
-              <h3 className="text-koffee-dark-blue font-archivo text-[14px] md:text-[18px] font-bold leading-[16px] md:leading-[22px] mb-2 md:mb-3">
-                Will I be automatically charged later?
-              </h3>
-              <p className="text-koffee-dark-blue/90 font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-5">
-                No. This is a one-time free sample with no automatic subscriptions, recurring charges, or future commitments of any kind.
-              </p>
+            <div className="bg-white/20 rounded-2xl p-4 md:p-6 text-center">
+              <div className="text-koffee-dark-blue font-archivo text-[16px] md:text-[20px] font-bold mb-2">
+                Worldwide shipping?
+              </div>
+              <div className="text-koffee-dark-blue/80 font-inter text-[10px] md:text-[12px] font-medium">
+                Free delivery anywhere in 7-14 days
+              </div>
             </div>
-
-            {/* FAQ 3 */}
-            <div className="bg-white/20 rounded-2xl p-4 md:p-6">
-              <h3 className="text-koffee-dark-blue font-archivo text-[14px] md:text-[18px] font-bold leading-[16px] md:leading-[22px] mb-2 md:mb-3">
-                How long does shipping take?
-              </h3>
-              <p className="text-koffee-dark-blue/90 font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-5">
-                We ship worldwide within 7-14 business days. You'll receive tracking information once your sample is dispatched.
-              </p>
-            </div>
-
-            {/* FAQ 4 */}
-            <div className="bg-white/20 rounded-2xl p-4 md:p-6">
-              <h3 className="text-koffee-dark-blue font-archivo text-[14px] md:text-[18px] font-bold leading-[16px] md:leading-[22px] mb-2 md:mb-3">
-                Can I order multiple samples?
-              </h3>
-              <p className="text-koffee-dark-blue/90 font-inter text-[10px] md:text-[14px] font-medium leading-3 md:leading-5">
-                Currently, we limit one free sample per household to ensure everyone gets a chance to try our premium coffee.
-              </p>
+            <div className="bg-white/20 rounded-2xl p-4 md:p-6 text-center">
+              <div className="text-koffee-dark-blue font-archivo text-[16px] md:text-[20px] font-bold mb-2">
+                Any commitments?
+              </div>
+              <div className="text-koffee-dark-blue/80 font-inter text-[10px] md:text-[12px] font-medium">
+                No subscriptions or future charges
+              </div>
             </div>
           </div>
 
-          {/* CTA Button */}
-          <div className="text-center mt-6 md:mt-8">
+          {/* FAQ CTA Button */}
+          <div className="text-center">
+            <a
+              href="/faq"
+              className="inline-block bg-koffee-dark-blue text-koffee-green font-archivo font-bold text-[14px] md:text-[18px] px-6 md:px-8 py-3 md:py-4 rounded-full hover:bg-koffee-dark-blue/90 transition-colors shadow-lg mr-4"
+            >
+              View All FAQs
+            </a>
             <a
               href="/shop"
-              className="inline-block bg-koffee-dark-blue text-koffee-green font-archivo font-bold text-[14px] md:text-[18px] px-6 md:px-8 py-3 md:py-4 rounded-full hover:bg-koffee-dark-blue/90 transition-colors shadow-lg"
+              className="inline-block bg-white text-koffee-dark-blue font-archivo font-bold text-[14px] md:text-[18px] px-6 md:px-8 py-3 md:py-4 rounded-full hover:bg-white/90 transition-colors shadow-lg"
             >
               Start Your Free Coffee Journey
             </a>
