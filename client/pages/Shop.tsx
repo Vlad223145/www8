@@ -113,6 +113,21 @@ export default function Shop() {
           </div>
         </section>
 
+        {/* Sample Limit Notice */}
+        <section className="bg-koffee-green/10 border border-koffee-green/20 rounded-3xl p-4 md:p-6">
+          <div className="text-center">
+            <h3 className="text-koffee-dark-blue font-archivo text-[16px] md:text-[20px] font-bold mb-2">
+              🎁 Free Sample Program
+            </h3>
+            <p className="text-koffee-dark-blue font-inter text-[12px] md:text-[14px] font-medium mb-1">
+              <strong>Limit: 1 free sample per household</strong> • No payment required • Worldwide shipping included
+            </p>
+            <p className="text-koffee-dark-blue/80 font-inter text-[10px] md:text-[12px] font-medium">
+              Choose your favorite coffee below and experience premium quality at zero cost
+            </p>
+          </div>
+        </section>
+
         {/* Products Section */}
         <section className="bg-koffee-gray rounded-3xl p-2 md:p-4">
           <div
