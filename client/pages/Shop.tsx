@@ -278,12 +278,21 @@ export default function Shop() {
           </div>
         </section>
 
-        {/* FAQ Section */}
+        {/* Quick FAQ Section */}
         <section className="bg-koffee-green rounded-3xl p-6 md:p-8">
-          <div className="text-center mb-6 md:mb-8">
-            <h2 className="text-koffee-dark-blue font-archivo text-[24px] md:text-[42px] font-bold leading-[28px] md:leading-[48px] tracking-[-0.8px] md:tracking-[-1.5px] mb-3 md:mb-4">
-              FREQUENTLY ASKED QUESTIONS
+          <div className="text-center">
+            <h2 className="text-koffee-dark-blue font-archivo text-[20px] md:text-[32px] font-bold leading-[24px] md:leading-[38px] tracking-[-0.5px] md:tracking-[-1px] mb-3 md:mb-4">
+              Questions About Free Samples?
             </h2>
+            <p className="text-koffee-dark-blue font-inter text-[12px] md:text-[16px] font-medium leading-4 md:leading-6 max-w-[500px] mx-auto mb-4 md:mb-6">
+              Get answers to common questions about ordering, shipping, and our 100% free coffee sample program.
+            </p>
+            <a
+              href="/faq"
+              className="inline-block bg-koffee-dark-blue text-koffee-green font-archivo font-bold text-[14px] md:text-[18px] px-6 md:px-8 py-3 md:py-4 rounded-full hover:bg-koffee-dark-blue/90 transition-colors shadow-lg"
+            >
+              View All Frequently Asked Questions
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
