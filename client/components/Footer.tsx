@@ -51,18 +51,15 @@ export default function Footer() {
           <Link to="/" className="text-white font-inter text-base font-semibold leading-6">
             Home
           </Link>
-          <a href="#" className="text-white font-inter text-base font-semibold leading-6">
-            Menu
-          </a>
           <Link to="/shop" className="text-white font-inter text-base font-semibold leading-6">
             Shop
           </Link>
-          <a href="#" className="text-white font-inter text-base font-semibold leading-6">
-            Locations
-          </a>
-          <a href="#" className="text-white font-inter text-base font-semibold leading-6">
+          <Link to="/contact" className="text-white font-inter text-base font-semibold leading-6">
             Contact
-          </a>
+          </Link>
+          <Link to="/faq" className="text-white font-inter text-base font-semibold leading-6">
+            FAQ
+          </Link>
         </div>
       </div>
     </footer>

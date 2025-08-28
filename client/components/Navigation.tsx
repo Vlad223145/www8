@@ -1,10 +1,10 @@
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 export default function Navigation() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 p-10">
+    <nav className="fixed top-0 left-0 right-0 z-50 p-2 md:p-10">
       <div className="max-w-[2560px] mx-auto">
-        <div className="flex justify-between items-center bg-koffee-green rounded-[60px] px-10 py-[18px]">
+        <div className="flex justify-between items-center bg-koffee-green rounded-[30px] md:rounded-[60px] px-4 md:px-10 py-3 md:py-[18px]">
           <div className="flex items-center">
             <svg
               width="53"
@@ -12,7 +12,7 @@ export default function Navigation() {
               viewBox="0 0 53 21"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="w-[52px] h-5"
+              className="w-[32px] md:w-[52px] h-3 md:h-5"
             >
               <g clipPath="url(#clip0_1_4453)">
                 <path
@@ -34,23 +34,32 @@ export default function Navigation() {
               </defs>
             </svg>
           </div>
-          
-          <div className="flex items-center gap-6">
-            <Link to="/" className="text-koffee-dark-blue font-inter font-semibold text-base leading-6">
+
+          <div className="flex items-center gap-3 md:gap-6">
+            <Link
+              to="/"
+              className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6"
+            >
               Home
             </Link>
-            <a href="#" className="text-koffee-dark-blue font-inter font-semibold text-base leading-6">
-              Menu
-            </a>
-            <Link to="/shop" className="text-koffee-dark-blue font-inter font-semibold text-base leading-6">
+            <Link
+              to="/shop"
+              className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6"
+            >
               Shop
             </Link>
-            <a href="#" className="text-koffee-dark-blue font-inter font-semibold text-base leading-6">
-              Locations
-            </a>
-            <a href="#" className="text-koffee-dark-blue font-inter font-semibold text-base leading-6">
+            <Link
+              to="/contact"
+              className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6"
+            >
               Contact
-            </a>
+            </Link>
+            <Link
+              to="/faq"
+              className="text-koffee-dark-blue font-inter font-semibold text-sm md:text-base leading-5 md:leading-6"
+            >
+              FAQ
+            </Link>
           </div>
         </div>
       </div>
